@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, type ChangeEvent } from "react";
@@ -200,69 +199,91 @@ export function ProjectForm({ projectId }: { projectId?: string }) {
     }
   }
 
-  async function handleScreenshotsUpload(
-    event: ChangeEvent<HTMLInputElement>,
-  ) {
-    const files = Array.from(event.target.files ?? []);
-    const token = getValidToken();
+  
+async function handleScreenshotsUpload(
+  event: ChangeEvent<HTMLInputElement>,
+) {
+  const files = Array.from(event.target.files ?? []);
+  const token = getValidToken();
 
-    if (files.length === 0 || !token) {
-      return;
-    }
-
-    if (files.length > 10) {
-      notify.error("You can upload up to 10 screenshots at once.");
-      event.target.value = "";
-      return;
-    }
-
-    if (
-      files.some(
-        (file) =>
-          !ACCEPTED_IMAGES.includes(file.type) ||
-          file.size > MAX_FILE_SIZE,
-      )
-    ) {
-      notify.error("All screenshots must be JPG, PNG or WEBP under 10 MB.");
-      event.target.value = "";
-      return;
-    }
-
-    const formData = new FormData();
-
-    for (const file of files) {
-      formData.append("images", file);
-    }
-
-    setUploading(true);
-
-    try {
-      const result = await uploadProjectScreenshots(formData, token);
-      const uploaded = result.files ?? [];
-
-      form.setValue(
-        "screenshots",
-        uploaded.map((item: UploadResult) => item.url),
-        {
-          shouldValidate: true,
-          shouldDirty: true,
-        },
-      );
-
-      form.setValue(
-        "screenshotsPublicIds",
-        uploaded.map((item: UploadResult) => item.publicId),
-        { shouldDirty: true },
-      );
-
-      notify.success(`${uploaded.length} screenshot(s) uploaded.`);
-    } catch (error) {
-      notify.error(getApiErrorMessage(error));
-    } finally {
-      setUploading(false);
-      event.target.value = "";
-    }
+  if (files.length === 0 || !token) {
+    return;
   }
+
+  const currentScreenshots = form.getValues("screenshots") ?? [];
+  const currentPublicIds =
+    form.getValues("screenshotsPublicIds") ?? [];
+
+  const remainingSlots = 10 - currentScreenshots.length;
+
+  if (remainingSlots <= 0) {
+    notify.error("You can upload a maximum of 10 screenshots.");
+    event.target.value = "";
+    return;
+  }
+
+  if (files.length > remainingSlots) {
+    notify.error(
+      `You can upload only ${remainingSlots} more screenshot(s).`,
+    );
+    event.target.value = "";
+    return;
+  }
+
+  if (
+    files.some(
+      (file) =>
+        !ACCEPTED_IMAGES.includes(file.type) ||
+        file.size > MAX_FILE_SIZE,
+    )
+  ) {
+    notify.error("All screenshots must be JPG, PNG or WEBP under 10 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  const formData = new FormData();
+
+  for (const file of files) {
+    formData.append("images", file);
+  }
+
+  setUploading(true);
+
+  try {
+    const result = await uploadProjectScreenshots(formData, token);
+    const uploaded = result.files ?? [];
+
+    form.setValue(
+      "screenshots",
+      [
+        ...currentScreenshots,
+        ...uploaded.map((item: UploadResult) => item.url),
+      ],
+      {
+        shouldValidate: true,
+        shouldDirty: true,
+      },
+    );
+
+    form.setValue(
+      "screenshotsPublicIds",
+      [
+        ...currentPublicIds,
+        ...uploaded.map((item: UploadResult) => item.publicId),
+      ],
+      { shouldDirty: true },
+    );
+
+    notify.success(`${uploaded.length} screenshot(s) uploaded.`);
+  } catch (error) {
+    notify.error(getApiErrorMessage(error));
+  } finally {
+    setUploading(false);
+    event.target.value = "";
+  }
+}
+
 
   function removeCoverImage() {
     form.setValue("coverImage", "", {
@@ -597,7 +618,7 @@ export function ProjectForm({ projectId }: { projectId?: string }) {
         <FormField
           label="Screenshots"
           htmlFor="screenshots"
-          hint="Up to 10 images per upload."
+          hint="Upload up to 10 screenshots in multiple uploads."
           error={form.formState.errors.screenshots?.message}
         >
           <div className="flex flex-col gap-4">

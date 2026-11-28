@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -17,9 +18,14 @@ import { FaGithub } from "react-icons/fa";
 import type { LucideIcon } from "lucide-react";
 import { ProjectViewTracker } from "@/components/shared/analytics-trackers";
 import { ShareButtons } from "@/components/portfolio/share-buttons";
+import { ProjectScreenshotGallery } from "@/components/portfolio/project-screenshot-gallery";
 import { LoadingState } from "@/components/shared/state-view";
 import { JsonLd } from "@/components/shared/json-ld";
-import { safeProjectBySlug, safePublishedProjects, safeSettings } from "@/lib/public-data";
+import {
+  safeProjectBySlug,
+  safePublishedProjects,
+  safeSettings,
+} from "@/lib/public-data";
 import { getCanonicalBase } from "@/lib/site-url";
 
 export async function generateMetadata({
@@ -77,8 +83,11 @@ function SectionHeading({
     <div className="mb-7">
       <div className="mb-3 flex items-center gap-2 text-accent-bright">
         <Icon size={17} />
-        <span className="text-xs font-semibold uppercase tracking-[0.2em]">{label}</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.2em]">
+          {label}
+        </span>
       </div>
+
       <h2 className="text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
         {title}
       </h2>
@@ -105,7 +114,10 @@ async function ProjectDetails({ slug }: { slug: string }) {
   const canonicalBase = getCanonicalBase(settings);
 
   return (
-    <main id="main-content" className="min-h-screen bg-ink px-5 pb-24 pt-28 sm:px-8">
+    <main
+      id="main-content"
+      className="min-h-screen bg-ink px-5 pb-24 pt-28 sm:px-8"
+    >
       <ProjectViewTracker projectId={project._id} />
 
       <JsonLd
@@ -129,7 +141,10 @@ async function ProjectDetails({ slug }: { slug: string }) {
       />
 
       <article className="mx-auto max-w-6xl">
-        <Link href="/projects" className="mb-10 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent-bright">
+        <Link
+          href="/projects"
+          className="mb-10 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent-bright"
+        >
           <ArrowLeft size={17} />
           Back to Projects
         </Link>
@@ -138,24 +153,36 @@ async function ProjectDetails({ slug }: { slug: string }) {
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-accent-bright">
             {project.category}
           </p>
+
           <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
             {project.title}
             <span className="text-accent-bright">.</span>
           </h1>
+
           <p className="mt-6 max-w-3xl text-base leading-8 text-muted sm:text-lg">
             {project.shortDescription}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl ? (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-bright">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
+              >
                 Live Preview
                 <ExternalLink size={16} />
               </a>
             ) : null}
 
             {project.clientGithubUrl ? (
-              <a href={project.clientGithubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright">
+              <a
+                href={project.clientGithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright"
+              >
                 <FaGithub size={17} />
                 Client Source
                 <ArrowUpRight size={15} />
@@ -163,7 +190,12 @@ async function ProjectDetails({ slug }: { slug: string }) {
             ) : null}
 
             {project.serverGithubUrl ? (
-              <a href={project.serverGithubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright">
+              <a
+                href={project.serverGithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright"
+              >
                 <FaGithub size={17} />
                 Server Source
                 <ArrowUpRight size={15} />
@@ -188,7 +220,12 @@ async function ProjectDetails({ slug }: { slug: string }) {
 
         {project.description ? (
           <section className="mb-16">
-            <SectionHeading label="Overview" title="About This Project" icon={Target} />
+            <SectionHeading
+              label="Overview"
+              title="About This Project"
+              icon={Target}
+            />
+
             <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
               {project.description}
             </p>
@@ -197,10 +234,18 @@ async function ProjectDetails({ slug }: { slug: string }) {
 
         {(project.technologies ?? []).length > 0 ? (
           <section className="mb-16">
-            <SectionHeading label="Tech Stack" title="Technologies Used" icon={Code2} />
+            <SectionHeading
+              label="Tech Stack"
+              title="Technologies Used"
+              icon={Code2}
+            />
+
             <div className="flex flex-wrap gap-3">
               {project.technologies.map((technology) => (
-                <span key={technology} className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-medium text-charcoal">
+                <span
+                  key={technology}
+                  className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-medium text-charcoal"
+                >
                   {technology}
                 </span>
               ))}
@@ -210,11 +255,23 @@ async function ProjectDetails({ slug }: { slug: string }) {
 
         {(project.features ?? []).length > 0 ? (
           <section className="mb-16">
-            <SectionHeading label="Highlights" title="Key Features" icon={Check} />
+            <SectionHeading
+              label="Highlights"
+              title="Key Features"
+              icon={Check}
+            />
+
             <div className="grid gap-4 sm:grid-cols-2">
               {project.features.map((feature, position) => (
-                <div key={`${feature}-${position}`} className="flex items-start gap-3 rounded-lg border border-line bg-surface p-5">
-                  <Check size={18} className="mt-0.5 shrink-0 text-accent-bright" />
+                <div
+                  key={`${feature}-${position}`}
+                  className="flex items-start gap-3 rounded-lg border border-line bg-surface p-5"
+                >
+                  <Check
+                    size={18}
+                    className="mt-0.5 shrink-0 text-accent-bright"
+                  />
+
                   <p className="text-sm leading-7 text-muted">{feature}</p>
                 </div>
               ))}
@@ -224,41 +281,55 @@ async function ProjectDetails({ slug }: { slug: string }) {
 
         {project.challenges ? (
           <section className="mb-16">
-            <SectionHeading label="Development Process" title="Challenges" icon={Wrench} />
-            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">{project.challenges}</p>
+            <SectionHeading
+              label="Development Process"
+              title="Challenges"
+              icon={Wrench}
+            />
+
+            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
+              {project.challenges}
+            </p>
           </section>
         ) : null}
 
         {project.solutions ? (
           <section className="mb-16">
-            <SectionHeading label="Problem Solving" title="Solutions" icon={Lightbulb} />
-            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">{project.solutions}</p>
+            <SectionHeading
+              label="Problem Solving"
+              title="Solutions"
+              icon={Lightbulb}
+            />
+
+            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
+              {project.solutions}
+            </p>
           </section>
         ) : null}
 
         {(project.screenshots ?? []).length > 0 ? (
           <section className="mb-16">
-            <SectionHeading label="Visual Showcase" title="Project Screenshots" icon={Code2} />
-            <div className="grid gap-6 sm:grid-cols-2">
-              {project.screenshots.map((screenshot, position) => (
-                <div key={`${screenshot}-${position}`} className="relative aspect-video overflow-hidden rounded-xl border border-line bg-surface">
-                  <Image
-                    src={screenshot}
-                    alt={`${project.title} screenshot ${position + 1}`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
+            <SectionHeading
+              label="Visual Showcase"
+              title="Project Screenshots"
+              icon={Code2}
+            />
+
+            <ProjectScreenshotGallery
+              screenshots={project.screenshots ?? []}
+              projectTitle={project.title}
+            />
           </section>
         ) : null}
 
         {project.futureImprovements ? (
           <section className="mb-16">
-            <SectionHeading label="What's Next" title="Future Improvements" icon={Lightbulb} />
+            <SectionHeading
+              label="What's Next"
+              title="Future Improvements"
+              icon={Lightbulb}
+            />
+
             <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
               {project.futureImprovements}
             </p>
@@ -266,13 +337,19 @@ async function ProjectDetails({ slug }: { slug: string }) {
         ) : null}
 
         <section className="mb-16 border-t border-line pt-10">
-          <h2 className="mb-5 text-lg font-semibold text-charcoal">Share this project</h2>
+          <h2 className="mb-5 text-lg font-semibold text-charcoal">
+            Share this project
+          </h2>
+
           <ShareButtons title={project.title} />
         </section>
 
         <div className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
           {previous ? (
-            <Link href={`/projects/${previous.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright">
+            <Link
+              href={`/projects/${previous.slug}`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright"
+            >
               <ArrowLeft size={17} />
               Previous: {previous.title}
             </Link>
@@ -281,7 +358,10 @@ async function ProjectDetails({ slug }: { slug: string }) {
           )}
 
           {next ? (
-            <Link href={`/projects/${next.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright">
+            <Link
+              href={`/projects/${next.slug}`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright"
+            >
               Next: {next.title}
               <ArrowUpRight size={17} />
             </Link>
