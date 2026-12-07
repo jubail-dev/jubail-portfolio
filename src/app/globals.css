@@ -1,30 +1,39 @@
-
 @import "tailwindcss";
 
 /* =========================================
-   DESIGN SYSTEM — COLOR & TYPOGRAPHY
-========================================= */
+   DESIGN SYSTEM — EDITORIAL LIGHT
+   ========================================= */
 
 @theme inline {
   --color-ink: #f6f4ee;
   --color-surface: #fffdf8;
-  --color-surface-raised: #eeece5;
+  --color-surface-raised: #eceae2;
 
-  --color-line: #d8d5ca;
+  --color-line: #d9d6cc;
+  --color-line-strong: #c4c0b4;
 
   --color-accent: #16835f;
   --color-accent-bright: #0f6c4d;
+  --color-accent-soft: #e4efe8;
 
-  --color-muted: #68675f;
-  --color-charcoal: #1d2924;
+  --color-muted: #777a75;
+  --color-charcoal: #171a18;
 
   --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
+
+  --radius-card: 1.25rem;
+  --radius-field: 0.625rem;
+
+  --shadow-soft: 0 24px 70px -45px rgba(23, 26, 24, 0.32);
+  --shadow-lift: 0 34px 70px -40px rgba(22, 131, 95, 0.34);
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* =========================================
    ROOT SETTINGS
-========================================= */
+   ========================================= */
 
 :root {
   color-scheme: light;
@@ -37,7 +46,7 @@
 
 /* =========================================
    GLOBAL ELEMENTS
-========================================= */
+   ========================================= */
 
 * {
   box-sizing: border-box;
@@ -63,9 +72,15 @@ body {
   overflow-x: clip;
 }
 
-/* =========================================
-   FORM ELEMENTS
-========================================= */
+::selection {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
 
 button,
 input,
@@ -78,10 +93,6 @@ button {
   cursor: pointer;
 }
 
-/* =========================================
-   MEDIA ELEMENTS
-========================================= */
-
 img,
 picture,
 video,
@@ -91,22 +102,67 @@ svg {
 }
 
 /* =========================================
-   ACCESSIBILITY
-========================================= */
+   EDITORIAL UTILITIES
+   ========================================= */
 
-::selection {
-  background-color: var(--color-accent);
-  color: #ffffff;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .editorial-rule {
+    height: 1px;
+    background-color: var(--color-line);
+  }
+
+  .eyebrow {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-accent-bright);
+  }
+
+  .display-heading {
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.04;
+  }
+
+  .surface-card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+/* =========================================
+   CUSTOM CURSOR — DESKTOP ONLY
+   ========================================= */
+
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select,
+  .has-custom-cursor [contenteditable="true"] {
+    cursor: auto;
+  }
 }
 
 /* =========================================
    ANCHOR SCROLL OFFSET
-========================================= */
+   ========================================= */
 
 :target {
   scroll-margin-top: 6rem;
@@ -114,7 +170,7 @@ svg {
 
 /* =========================================
    REDUCED MOTION
-========================================= */
+   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   html {

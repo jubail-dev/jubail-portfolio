@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { ProjectsExplorer } from "@/components/portfolio/projects-explorer";
+import { AnimatedText, Reveal } from "@/components/motion";
 import { LoadingState } from "@/components/shared/state-view";
 import { safePublishedProjects, safeSettings } from "@/lib/public-data";
 import { getCanonicalBase } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  cacheLife("minutes");
+
   const settings = await safeSettings();
   const canonicalBase = getCanonicalBase(settings);
 
@@ -26,20 +31,24 @@ async function ProjectsContent() {
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-ink px-5 pb-24 pt-32 sm:px-8">
+    <main id="main-content" className="min-h-screen bg-ink px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
       <section className="mx-auto max-w-7xl">
-        <div className="mb-14">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-accent-bright">
-            My Work
-          </p>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            All Projects<span className="text-accent-bright">.</span>
+        <Reveal className="mb-14 border-b border-line pb-10">
+          <p className="eyebrow mb-4">My Work / Index</p>
+          <h1 className="display-heading text-4xl text-charcoal sm:text-5xl lg:text-7xl">
+            <AnimatedText text="All Projects" />
+            <AnimatedText
+              text="."
+              mode="characters"
+              delay={0.35}
+              className="text-accent-bright"
+            />
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+          <p className="text-pretty mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
             Explore the projects I have built, the technologies I have worked
             with, and the solutions I have created.
           </p>
-        </div>
+        </Reveal>
 
         <Suspense fallback={<LoadingState label="Loading projects..." />}>
           <ProjectsContent />

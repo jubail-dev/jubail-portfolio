@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { LucideIcon } from "lucide-react";
+import { AnimatedText, ImageReveal, Reveal } from "@/components/motion";
 import { ProjectViewTracker } from "@/components/shared/analytics-trackers";
 import { ShareButtons } from "@/components/portfolio/share-buttons";
 import { ProjectScreenshotGallery } from "@/components/portfolio/project-screenshot-gallery";
@@ -149,17 +150,15 @@ async function ProjectDetails({ slug }: { slug: string }) {
           Back to Projects
         </Link>
 
-        <header className="mb-10">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-accent-bright">
-            {project.category}
-          </p>
+        <Reveal className="mb-10">
+          <p className="eyebrow mb-4">{project.category}</p>
 
-          <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
-            {project.title}
+          <h1 className="display-heading max-w-4xl text-4xl text-charcoal sm:text-5xl lg:text-7xl">
+            <AnimatedText text={project.title} />
             <span className="text-accent-bright">.</span>
           </h1>
 
-          <p className="mt-6 max-w-3xl text-base leading-8 text-muted sm:text-lg">
+          <p className="text-pretty mt-6 max-w-3xl text-base leading-8 text-muted sm:text-lg">
             {project.shortDescription}
           </p>
 
@@ -202,24 +201,28 @@ async function ProjectDetails({ slug }: { slug: string }) {
               </a>
             ) : null}
           </div>
-        </header>
+        </Reveal>
 
         {project.coverImage ? (
-          <div className="relative mb-16 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-surface">
-            <Image
-              src={project.coverImage}
-              alt={`${project.title} project cover`}
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 768px) 100vw, 1152px"
-              className="object-cover"
-            />
-          </div>
+          <Reveal className="mb-16">
+            <ImageReveal className="relative aspect-[16/9] overflow-hidden rounded-card border border-line bg-surface">
+              <ViewTransition name={`project-image-${project.slug}`}>
+                <Image
+                  src={project.coverImage}
+                  alt={`${project.title} project cover`}
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 768px) 100vw, 1152px"
+                  className="object-cover"
+                />
+              </ViewTransition>
+            </ImageReveal>
+          </Reveal>
         ) : null}
 
         {project.description ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="Overview"
               title="About This Project"
@@ -229,11 +232,11 @@ async function ProjectDetails({ slug }: { slug: string }) {
             <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
               {project.description}
             </p>
-          </section>
+          </Reveal>
         ) : null}
 
         {(project.technologies ?? []).length > 0 ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="Tech Stack"
               title="Technologies Used"
@@ -250,11 +253,11 @@ async function ProjectDetails({ slug }: { slug: string }) {
                 </span>
               ))}
             </div>
-          </section>
+          </Reveal>
         ) : null}
 
         {(project.features ?? []).length > 0 ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="Highlights"
               title="Key Features"
@@ -276,11 +279,11 @@ async function ProjectDetails({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
-          </section>
+          </Reveal>
         ) : null}
 
         {project.challenges ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="Development Process"
               title="Challenges"
@@ -290,11 +293,11 @@ async function ProjectDetails({ slug }: { slug: string }) {
             <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
               {project.challenges}
             </p>
-          </section>
+          </Reveal>
         ) : null}
 
         {project.solutions ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="Problem Solving"
               title="Solutions"
@@ -304,11 +307,11 @@ async function ProjectDetails({ slug }: { slug: string }) {
             <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
               {project.solutions}
             </p>
-          </section>
+          </Reveal>
         ) : null}
 
         {(project.screenshots ?? []).length > 0 ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="Visual Showcase"
               title="Project Screenshots"
@@ -319,11 +322,11 @@ async function ProjectDetails({ slug }: { slug: string }) {
               screenshots={project.screenshots ?? []}
               projectTitle={project.title}
             />
-          </section>
+          </Reveal>
         ) : null}
 
         {project.futureImprovements ? (
-          <section className="mb-16">
+          <Reveal className="mb-16">
             <SectionHeading
               label="What's Next"
               title="Future Improvements"
@@ -333,18 +336,18 @@ async function ProjectDetails({ slug }: { slug: string }) {
             <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
               {project.futureImprovements}
             </p>
-          </section>
+          </Reveal>
         ) : null}
 
-        <section className="mb-16 border-t border-line pt-10">
+        <Reveal className="mb-16 border-t border-line pt-10">
           <h2 className="mb-5 text-lg font-semibold text-charcoal">
             Share this project
           </h2>
 
           <ShareButtons title={project.title} />
-        </section>
+        </Reveal>
 
-        <div className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
           {previous ? (
             <Link
               href={`/projects/${previous.slug}`}
@@ -366,7 +369,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
               <ArrowUpRight size={17} />
             </Link>
           ) : null}
-        </div>
+        </Reveal>
       </article>
     </main>
   );

@@ -56,11 +56,13 @@ export function ResumeLink({
   children,
   className,
   download = false,
+  cursorLabel,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
   download?: boolean;
+  cursorLabel?: string;
 }) {
   const downloadHref = download
     ? href.replace(
@@ -83,6 +85,7 @@ export function ResumeLink({
       onClick={handleClick}
       target={download ? undefined : "_blank"}
       rel="noopener noreferrer"
+      data-cursor-label={cursorLabel}
       className={className}
     >
       {children}

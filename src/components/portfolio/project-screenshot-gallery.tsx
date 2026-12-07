@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
   ChevronLeft,
@@ -21,6 +22,7 @@ export function ProjectScreenshotGallery({
   screenshots,
   projectTitle,
 }: ProjectScreenshotGalleryProps) {
+  const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -74,11 +76,26 @@ export function ProjectScreenshotGallery({
   useEffect(() => {
     if (activeIndex === null) return;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closePreview();
-      if (event.key === "ArrowLeft") showPrevious();
-      if (event.key === "ArrowRight") showNext();
-    };
+    function handleKeyDown(event: KeyboardEvent) {
+      function step(direction: number) {
+        setActiveIndex(
+          (current) =>
+            current === null
+              ? null
+              : (current + direction + screenshots.length) % screenshots.length,
+        );
+        setZoom(1);
+        setPosition({ x: 0, y: 0 });
+      }
+
+      if (event.key === "Escape") {
+        setActiveIndex(null);
+        setZoom(1);
+        setPosition({ x: 0, y: 0 });
+      }
+      if (event.key === "ArrowLeft") step(-1);
+      if (event.key === "ArrowRight") step(1);
+    }
 
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
@@ -87,7 +104,7 @@ export function ProjectScreenshotGallery({
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [activeIndex]);
+  }, [activeIndex, screenshots.length]);
 
   if (screenshots.length === 0) return null;
 
@@ -103,7 +120,8 @@ export function ProjectScreenshotGallery({
               resetZoom();
             }}
             aria-label={`View ${projectTitle} screenshot ${index + 1}`}
-            className="group relative aspect-video overflow-hidden rounded-xl border border-line bg-surface text-left"
+            data-cursor-label="Preview"
+            className="group relative aspect-video overflow-hidden rounded-card border border-line bg-surface text-left"
           >
             <Image
               src={screenshot}
@@ -121,14 +139,19 @@ export function ProjectScreenshotGallery({
         ))}
       </div>
 
-      {activeIndex !== null && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${projectTitle} screenshot preview`}
-          onClick={closePreview}
-        >
+      <AnimatePresence>
+        {activeIndex !== null ? (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${projectTitle} screenshot preview`}
+            onClick={closePreview}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
           <button
             type="button"
             onClick={closePreview}
@@ -276,8 +299,9 @@ export function ProjectScreenshotGallery({
           <p className="absolute bottom-20 text-xs text-white/60">
             {activeIndex + 1} / {screenshots.length}
           </p>
-        </div>
-      )}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

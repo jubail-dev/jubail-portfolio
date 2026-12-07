@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import {
   FaFacebook,
@@ -6,6 +7,8 @@ import {
   FaLinkedin,
   FaTwitter,
 } from "react-icons/fa";
+
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { safeProfile, safeSettings } from "@/lib/public-data";
 import { resolveSocialLinks } from "@/lib/social-links";
 
@@ -19,12 +22,21 @@ const navigationLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
+async function getCopyrightYear(): Promise<number> {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
 export default async function Footer() {
-  const [profile, settings] = await Promise.all([safeProfile(), safeSettings()]);
+  const [profile, settings, year] = await Promise.all([
+    safeProfile(),
+    safeSettings(),
+    getCopyrightYear(),
+  ]);
 
   const fullName = profile?.fullName || settings?.websiteTitle || "Jubail";
   const designation = profile?.professionalDesignation || "Developer";
-
   const resolvedSocials = resolveSocialLinks(profile, settings);
 
   const socialLinks = [
@@ -32,93 +44,116 @@ export default async function Footer() {
     { label: "LinkedIn", href: resolvedSocials.linkedin, icon: FaLinkedin },
     { label: "Facebook", href: resolvedSocials.facebook, icon: FaFacebook },
     { label: "Twitter", href: resolvedSocials.twitter, icon: FaTwitter },
-  ].filter((link): link is { label: string; href: string; icon: typeof FaGithub } =>
-    Boolean(link.href),
+  ].filter(
+    (link): link is { label: string; href: string; icon: typeof FaGithub } =>
+      Boolean(link.href),
   );
 
   return (
-    <footer className="border-t border-line bg-[#080808]">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
-            <Link href="/#home" className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-white">
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-7xl px-5 pt-20 pb-10 sm:px-8 lg:px-10 lg:pt-28">
+        <Reveal className="grid gap-14 border-b border-line pb-16 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-20">
+          <div>
+            <p className="eyebrow mb-5">Let&apos;s connect</p>
+
+            <Link
+              href="/#home"
+              data-cursor-label="Home"
+              className="group inline-flex text-4xl font-bold tracking-[-0.06em] text-charcoal sm:text-5xl"
+            >
               {fullName}
-              <span className="text-[#f5b813]">.</span>
+              <span className="text-accent transition-colors duration-300 group-hover:text-accent-bright">
+                .
+              </span>
             </Link>
 
-            <p className="mt-3 text-sm font-medium text-[#f5b813]">{designation}</p>
+            <p className="mt-4 text-sm font-semibold text-accent-bright">
+              {designation}
+            </p>
 
-            <p className="mt-5 max-w-md text-sm leading-7 text-gray-400">
+            <p className="mt-5 max-w-md text-sm leading-7 text-muted">
               {settings?.websiteDescription ||
                 "Modern, responsive and user-friendly web experiences."}
             </p>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">
-              Quick Links
-            </h2>
+            <h2 className="eyebrow mb-6">Index</h2>
 
-            <ul className="mt-6 space-y-4">
-              {navigationLinks.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="group inline-flex items-center gap-2 text-sm text-gray-400 transition-colors duration-200 hover:text-[#f5b813]">
-                    {link.label}
-                    <ArrowUpRight size={13} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <nav aria-label="Footer navigation">
+              <Stagger className="flex flex-col gap-3">
+                {navigationLinks.map((link) => (
+                  <StaggerItem key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="group inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors duration-300 hover:text-charcoal"
+                    >
+                      <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-5" />
+                      {link.label}
+                      <ArrowUpRight
+                        size={13}
+                        className="-translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                      />
+                    </Link>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </nav>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">
-              Let&apos;s Connect
-            </h2>
-
-            <p className="mt-6 text-sm leading-7 text-gray-400">
-              Feel free to connect through social platforms and share ideas.
-            </p>
+            <h2 className="eyebrow mb-6">Elsewhere</h2>
 
             {socialLinks.length > 0 ? (
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-
-                  return (
+              <Stagger className="flex flex-wrap gap-3">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <StaggerItem key={label}>
                     <a
-                      key={social.label}
-                      href={social.href}
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={social.label}
-                      title={social.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all duration-300 hover:border-[#f5b813] hover:bg-[#f5b813] hover:text-black"
+                      aria-label={label}
+                      data-cursor-label={label}
+                      className="group flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-white"
                     >
                       <Icon size={17} />
                     </a>
-                  );
-                })}
-              </div>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            ) : (
+              <p className="text-sm leading-7 text-muted">
+                Social profiles will appear here once published.
+              </p>
+            )}
+
+            {profile?.email ? (
+              <a
+                href={`mailto:${profile.email}`}
+                className="mt-8 inline-flex items-center gap-2 border-b border-line pb-1 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent"
+              >
+                {profile.email}
+                <ArrowUpRight size={14} />
+              </a>
             ) : null}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-center text-xs text-gray-500 sm:text-left">
-            © {new Date().getFullYear()} {fullName}. All rights reserved.
+        <Reveal className="flex flex-col items-start justify-between gap-5 pt-8 sm:flex-row sm:items-center">
+          <p className="text-xs text-muted">
+            © {year} {fullName}. All rights reserved.
           </p>
 
           <Link
             href="/#home"
-            className="group inline-flex items-center gap-2 text-xs font-medium text-gray-400 transition-colors hover:text-[#f5b813]"
+            className="group inline-flex items-center gap-3 text-xs font-semibold text-muted transition-colors hover:text-accent"
           >
             Back to Top
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 transition-all group-hover:border-[#f5b813] group-hover:bg-[#f5b813] group-hover:text-black">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
               <ArrowUp size={15} />
             </span>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

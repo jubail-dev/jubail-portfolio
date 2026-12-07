@@ -1,10 +1,13 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+
+import { Magnetic } from "@/components/motion";
+import { EASE_EXPO } from "@/components/motion/variants";
 
 const navLinks = [
   { label: "Home", href: "#home", id: "home" },
@@ -20,6 +23,7 @@ const MENU_ID = "portfolio-mobile-navigation";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("home");
@@ -35,14 +39,9 @@ export default function Navbar() {
     };
 
     handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -67,14 +66,10 @@ export default function Navbar() {
           setActiveId(visibleSections[0].target.id);
         }
       },
-      {
-        rootMargin: "-20% 0px -65% 0px",
-        threshold: 0,
-      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));
-
     return () => observer.disconnect();
   }, [pathname]);
 
@@ -82,16 +77,11 @@ export default function Navbar() {
     if (!isMenuOpen) return;
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-      }
+      if (event.key === "Escape") setIsMenuOpen(false);
     };
 
     window.addEventListener("keydown", handleEscape);
-
-    return () => {
-      window.removeEventListener("keydown", handleEscape);
-    };
+    return () => window.removeEventListener("keydown", handleEscape);
   }, [isMenuOpen]);
 
   if (pathname.startsWith("/admin")) return null;
@@ -100,11 +90,8 @@ export default function Navbar() {
     const isActive = pathname === "/" && activeId === id;
 
     return [
-      "relative py-2 text-[11px] font-bold uppercase tracking-[0.13em]",
-      "transition-colors duration-200",
-      isActive
-        ? "text-accent"
-        : "text-muted hover:text-charcoal",
+      "relative py-2 text-[11px] font-bold uppercase tracking-[0.13em] transition-colors duration-300",
+      isActive ? "text-accent" : "text-muted hover:text-charcoal",
     ].join(" ");
   };
 
@@ -114,125 +101,166 @@ export default function Navbar() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[110] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[130] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
 
-      <header
+      <motion.header
+        initial={false}
+        animate={{ height: reduceMotion ? 76 : isScrolled ? 68 : 76 }}
+        transition={{ type: "spring", stiffness: 320, damping: 36 }}
         className={[
-          "sticky top-0 z-50 border-b transition-all duration-300",
+          "sticky top-0 z-50 border-b transition-colors duration-500",
           isScrolled
-            ? "border-line bg-ink/95 shadow-sm backdrop-blur-xl"
-            : "border-line/60 bg-ink/85 backdrop-blur-lg",
+            ? "border-line/70 bg-ink/90 shadow-[0_10px_40px_-34px_rgba(23,26,24,0.55)] backdrop-blur-xl"
+            : "border-line/50 bg-ink/70 backdrop-blur-md",
         ].join(" ")}
       >
         <nav
           aria-label="Main navigation"
-          className="relative mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
+          className="relative mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
         >
-        {/* Brand */}
-        <Link
-          href="/#home"
-          onClick={closeMenu}
-          aria-label="Jubail - Home"
-          className="shrink-0 text-xl font-extrabold tracking-[-0.07em] text-charcoal"
-        >
-          JUBAIL<span className="text-accent">.</span>
-        </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.id}
-              href={`/${link.href}`}
-              aria-current={
-                pathname === "/" && activeId === link.id
-                  ? "location"
-                  : undefined
-              }
-              className={linkClass(link.id)}
-            >
-              {link.label}
-
-              {pathname === "/" && activeId === link.id && (
-                <span className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-accent" />
-              )}
-            </Link>
-          ))}
-        </div>
-
-        {/* Desktop CTA */}
-        <Link
-          href="/#contact"
-          className="hidden items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent xl:inline-flex"
-        >
-          Contact Me
-          <ArrowUpRight size={15} />
-        </Link>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls={MENU_ID}
-          onClick={() => setIsMenuOpen((previous) => !previous)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-charcoal transition-colors hover:border-accent hover:text-accent xl:hidden"
-        >
-          {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
-        </button>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div
-            id={MENU_ID}
-            className="absolute top-full right-0 left-0 border-b border-line bg-surface px-5 py-6 shadow-xl sm:px-8 xl:hidden"
+          <Link
+            href="/#home"
+            onClick={closeMenu}
+            aria-label="Jubail - Home"
+            className="group shrink-0 text-xl font-extrabold tracking-[-0.07em] text-charcoal"
           >
-            <div className="mx-auto flex max-w-7xl flex-col">
-              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
-                Navigation
-              </p>
+            JUBAIL
+            <motion.span
+              className="inline-block text-accent"
+              animate={reduceMotion ? undefined : { rotate: [0, 90, 0] }}
+              transition={{ duration: 0.7, ease: EASE_EXPO }}
+              whileHover={reduceMotion ? undefined : { scale: 1.4 }}
+            >
+              .
+            </motion.span>
+          </Link>
 
-              {navLinks.map((link, index) => (
-                <Link
+          <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+            {navLinks.map((link) => {
+              const isActive = pathname === "/" && activeId === link.id;
+
+              return (
+                <motion.div
                   key={link.id}
-                  href={`/${link.href}`}
-                  onClick={closeMenu}
-                  aria-current={
-                    pathname === "/" && activeId === link.id
-                      ? "location"
-                      : undefined
-                  }
-                  className={[
-                    "flex items-center justify-between border-b border-line/70 py-4",
-                    "text-sm font-semibold transition-colors",
-                    pathname === "/" && activeId === link.id
-                      ? "text-accent"
-                      : "text-charcoal hover:text-accent",
-                  ].join(" ")}
+                  whileHover={reduceMotion ? undefined : { y: -2 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
                 >
-                  <span>{link.label}</span>
-                  <span className="text-[10px] font-medium text-muted">
-                    0{index + 1}
-                  </span>
-                </Link>
-              ))}
+                  <Link
+                    href={`/${link.href}`}
+                    aria-current={isActive ? "location" : undefined}
+                    className={linkClass(link.id)}
+                  >
+                    {link.label}
 
-              <Link
-                href="/#contact"
-                onClick={closeMenu}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent"
-              >
-                Contact Me
-                <ArrowUpRight size={16} />
-              </Link>
-            </div>
+                    {isActive ? (
+                      <motion.span
+                        layoutId="navbar-active-marker"
+                        className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-accent"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 36 }
+                        }
+                      />
+                    ) : null}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
-        )}
+
+          <Magnetic className="hidden xl:inline-flex" strength={0.3}>
+            <Link
+              href="/#contact"
+              data-cursor-label="Say hello"
+              className="group inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-accent"
+            >
+              Contact Me
+              <motion.span
+                className="inline-flex"
+                whileHover={reduceMotion ? undefined : { x: 3, y: -3 }}
+              >
+                <ArrowUpRight size={15} />
+              </motion.span>
+            </Link>
+          </Magnetic>
+
+          <button
+            type="button"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls={MENU_ID}
+            onClick={() => setIsMenuOpen((previous) => !previous)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-charcoal transition-colors hover:border-accent hover:text-accent xl:hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isMenuOpen ? "close" : "open"}
+                initial={reduceMotion ? false : { opacity: 0, rotate: -90 }}
+                animate={{ opacity: 1, rotate: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, rotate: 90 }}
+                transition={{ duration: 0.2, ease: EASE_EXPO }}
+                className="inline-flex"
+              >
+                {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+
+          <AnimatePresence>
+            {isMenuOpen ? (
+              <motion.div
+                id={MENU_ID}
+                initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.42, ease: EASE_EXPO }}
+                className="absolute top-full right-0 left-0 overflow-hidden border-b border-line bg-surface shadow-xl xl:hidden"
+              >
+                <div className="mx-auto flex max-w-7xl flex-col px-5 py-6 sm:px-8">
+                  <p className="eyebrow mb-4">Navigation</p>
+
+                  {navLinks.map((link, index) => (
+                    <Link
+                      key={link.id}
+                      href={`/${link.href}`}
+                      onClick={closeMenu}
+                      aria-current={
+                        pathname === "/" && activeId === link.id
+                          ? "location"
+                          : undefined
+                      }
+                      className={[
+                        "flex items-center justify-between border-b border-line/70 py-4 text-sm font-semibold transition-colors",
+                        pathname === "/" && activeId === link.id
+                          ? "text-accent"
+                          : "text-charcoal hover:text-accent",
+                      ].join(" ")}
+                    >
+                      <span>{link.label}</span>
+                      <span className="font-mono text-[10px] font-medium text-muted">
+                        0{index + 1}
+                      </span>
+                    </Link>
+                  ))}
+
+                  <Link
+                    href="/#contact"
+                    onClick={closeMenu}
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent"
+                  >
+                    Contact Me
+                    <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
         </nav>
-      </header>
+      </motion.header>
     </>
   );
 }
