@@ -161,6 +161,32 @@ svg {
 }
 
 /* =========================================
+   ENTRY PRELOADER — DARK EDITORIAL PALETTE
+   ========================================= */
+
+.preloader-root {
+  --pl-bg: #101714;
+  --pl-surface: #151e19;
+  --pl-elevated: #1b2720;
+  --pl-text: #f2f5f0;
+  --pl-secondary: #a1ada4;
+  --pl-muted: #69796f;
+  --pl-accent: #16835f;
+  --pl-bright: #38b982;
+  --pl-line: rgba(56, 185, 130, 0.18);
+}
+
+/* Locks scroll without changing the page's content width. */
+html.preloader-active {
+  overflow: hidden;
+}
+
+/* Compensate for the hidden scrollbar so the page never changes width. */
+html.preloader-active body {
+  padding-right: var(--preloader-gutter, 0px);
+}
+
+/* =========================================
    ANCHOR SCROLL OFFSET
    ========================================= */
 

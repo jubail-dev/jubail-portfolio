@@ -29,6 +29,7 @@ import {
   Stagger,
   StaggerItem,
 } from "@/components/motion";
+import { ArchitecturalField } from "@/components/sections/hero/architectural-field";
 import { ResumeLink } from "@/components/shared/analytics-trackers";
 import { resolveSocialLinks } from "@/lib/social-links";
 
@@ -47,6 +48,9 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
     profile?.heroIntroduction ||
     "I build modern, responsive, and user-friendly digital experiences.";
   const photo = profile?.profilePhoto || DEFAULT_PHOTO;
+  const siteLabel = settings?.websiteTitle?.trim() || "Personal Portfolio";
+  // The saved site title often already contains the role — avoid saying it twice.
+  const showSiteLabel = !/developer/i.test(siteLabel);
   const resolvedSocials = resolveSocialLinks(profile, settings);
 
   const socials = [
@@ -70,82 +74,77 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
     .map((skill) => skill.name);
 
   return (
-    <section id="home" className="relative scroll-mt-20 overflow-hidden border-b border-line">
-      {/* Structural detail — deliberately linear, no decorative blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-[12%] hidden h-full w-px bg-line/60 lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-[12%] hidden -translate-x-1/2 font-mono text-[9px] tracking-[0.3em] text-muted/70 lg:block"
-      >
-        EST. 2026
-      </div>
+    <section
+      id="home"
+      className="relative scroll-mt-20 overflow-hidden border-b border-line bg-ink"
+    >
+      <ArchitecturalField />
 
-      <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:px-10 lg:py-20">
-        <Stagger className="relative z-10 max-w-3xl">
+      <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-7xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:px-10 lg:pb-24 lg:pt-20">
+        {/* Editorial copy */}
+        <Stagger className="relative z-10 min-w-0">
           <StaggerItem>
-            <div className="mb-6 flex items-center gap-4">
-              <span className="h-px w-12 bg-accent" />
-              <p className="eyebrow">
-                {settings?.websiteTitle || "Personal Portfolio"}
+            <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="h-px w-10 bg-accent" />
+              <p className="font-mono text-[10px] font-semibold tracking-[0.28em] text-accent-bright uppercase">
+                {designation}
               </p>
+              {showSiteLabel ? (
+                <span className="font-mono text-[9px] tracking-[0.24em] text-muted/70 uppercase">
+                  {siteLabel}
+                </span>
+              ) : null}
             </div>
           </StaggerItem>
 
           <StaggerItem>
-            <p className="mb-4 text-sm font-semibold tracking-wide text-muted">
-              Hello, I&apos;m{" "}
-              <span className="text-charcoal">{fullName}</span>
+            <p className="text-sm font-semibold tracking-wide text-muted">
+              Hello, I&apos;m <span className="text-charcoal">{fullName}</span>
             </p>
           </StaggerItem>
 
           <StaggerItem>
-            <h1 className="display-heading max-w-4xl text-[clamp(2.75rem,5.4vw,5rem)] text-charcoal">
-              <AnimatedText text="Building digital" delay={0.15} />
-              <br />
-              <AnimatedText text="products with" delay={0.24} />
-              <br />
-              <AnimatedText
-                text="intention."
-                delay={0.33}
-                className="font-serif font-normal italic text-accent"
-              />
+            <h1 className="display-heading max-w-[20ch] text-[clamp(2.15rem,9.2vw,3.2rem)] tracking-[-0.065em] text-charcoal sm:text-[clamp(2.8rem,6.4vw,4.6rem)] lg:text-[clamp(3rem,5vw,5.4rem)]">
+              <span className="block uppercase">
+                <AnimatedText text="Building digital" delay={0.12} />
+              </span>
+              <span className="mt-1 block pl-[8%] uppercase">
+                <AnimatedText text="experiences" delay={0.2} />
+              </span>
+              <span className="mt-2 flex flex-wrap items-baseline gap-x-4">
+                <span className="font-mono text-[10px] font-semibold tracking-[0.3em] text-accent uppercase sm:text-xs">
+                  with
+                </span>
+                <AnimatedText
+                  text="intention."
+                  delay={0.3}
+                  className="font-serif font-normal italic text-accent"
+                />
+              </span>
             </h1>
           </StaggerItem>
 
           <StaggerItem>
-            <div className="mt-6 flex items-center gap-3">
-              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/40" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-              </span>
-              <p className="text-sm font-semibold text-charcoal">
-                {designation}
-              </p>
-            </div>
-          </StaggerItem>
-
-          <StaggerItem>
-            <p className="text-pretty mt-5 max-w-xl text-base leading-8 text-muted sm:text-lg">
+            <p className="text-pretty mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">
               {introduction}
             </p>
           </StaggerItem>
 
           <StaggerItem>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic strength={0.28}>
                 <Link
                   href="/#projects"
                   data-cursor-label="View work"
-                  className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-accent"
+                  className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-white shadow-[0_20px_45px_-30px_rgba(23,26,24,0.9)] transition-all duration-300 hover:bg-accent hover:shadow-[0_24px_50px_-28px_rgba(22,131,95,0.8)]"
                 >
                   View My Work
-                  <ArrowUpRight
-                    size={17}
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 transition-colors duration-300 group-hover:border-white/60">
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </span>
                 </Link>
               </Magnetic>
 
@@ -153,7 +152,7 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
                 <Link
                   href="/#contact"
                   data-cursor-label="Get in touch"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line-strong bg-surface/60 px-6 py-3.5 text-sm font-semibold text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line-strong bg-surface/70 px-6 py-3.5 text-sm font-semibold text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-surface hover:text-accent"
                 >
                   Contact Me
                 </Link>
@@ -166,7 +165,7 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor-label="Read CV"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 py-3.5 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 py-3.5 text-sm font-semibold text-charcoal transition-all duration-300 hover:border-accent hover:bg-surface/80 hover:text-accent"
                   >
                     <Eye size={16} />
                     View Resume
@@ -176,7 +175,7 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
                     href={profile.resumePDF}
                     download
                     cursorLabel="Download"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 py-3.5 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 py-3.5 text-sm font-semibold text-charcoal transition-all duration-300 hover:border-accent hover:bg-surface/80 hover:text-accent"
                   >
                     <Download size={16} />
                     Download
@@ -193,7 +192,7 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
 
           {socials.length > 0 ? (
             <StaggerItem>
-              <div className="mt-9 flex flex-wrap items-center gap-5">
+              <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <span className="eyebrow">Find me on</span>
                 <span className="h-px w-8 bg-line" />
 
@@ -215,41 +214,56 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
           ) : null}
         </Stagger>
 
-        <div className="relative mx-auto w-full max-w-[420px] lg:justify-self-end">
-          <Parallax distance={38}>
+        {/* Architectural portrait composition */}
+        <div className="relative mx-auto w-full max-w-[400px] lg:max-w-none lg:justify-self-end">
+          <span
+            aria-hidden="true"
+            className="absolute -right-4 -top-4 h-28 w-28 border-r border-t border-accent/45"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-5 -left-5 hidden h-32 w-32 border-b border-l border-accent/35 sm:block"
+          />
+
+          <Parallax distance={28}>
             <ImageReveal>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem] rounded-b-[var(--radius-card)] border border-line bg-surface-raised shadow-[0_30px_80px_-45px_rgba(23,26,24,0.4)]">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-t-[9.5rem] rounded-b-[var(--radius-card)] border border-line bg-surface-raised shadow-[0_40px_90px_-55px_rgba(23,26,24,0.55)]">
                 <Image
                   src={photo}
                   alt={`${fullName}, ${designation}`}
                   fill
                   priority
+                  data-preloader-critical
                   sizes="(max-width: 768px) 90vw, (max-width: 1200px) 42vw, 420px"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-t-[9.5rem] rounded-b-[var(--radius-card)] ring-1 ring-inset ring-white/25"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 h-16 w-16 border-b border-r border-accent/60"
                 />
               </div>
             </ImageReveal>
           </Parallax>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-tr-[3rem] border-r border-t border-accent/40"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-6 -left-6 h-32 w-32 rounded-bl-[3rem] border-b border-l border-accent/40"
-          />
-
           <Reveal
-            className="absolute -bottom-5 left-4 right-4 rounded-xl border border-line bg-surface/95 p-5 shadow-[0_20px_50px_-35px_rgba(23,26,24,0.5)] backdrop-blur-md sm:left-8 sm:right-8"
+            className="absolute -bottom-7 left-0 right-0 border border-line bg-surface/95 p-5 shadow-[0_24px_60px_-40px_rgba(23,26,24,0.6)] backdrop-blur-md sm:left-6 sm:right-6"
             delay={0.5}
           >
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+                <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/40" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
+                </span>
               </span>
               <div className="min-w-0">
-                <p className="eyebrow">Current Availability</p>
+                <p className="font-mono text-[9px] font-semibold tracking-[0.24em] text-accent-bright uppercase">
+                  Availability / Live
+                </p>
                 <p className="mt-1 truncate text-sm font-semibold text-charcoal">
                   {profile?.professionalAvailability ||
                     "Open to opportunities"}
@@ -261,17 +275,21 @@ export default function Hero({ profile, skills, settings }: HeroProps) {
       </div>
 
       {expertise.length > 0 ? (
-        <div className="relative border-t border-line bg-surface/60">
+        <div className="relative z-10 border-t border-line bg-surface/60">
           <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
             <div className="flex shrink-0 items-center gap-3">
               <ArrowDownRight size={17} className="text-accent" />
               <span className="eyebrow">My Toolkit</span>
+              <span className="font-mono text-[9px] tracking-[0.2em] text-muted/70">
+                / {String(expertise.length).padStart(2, "0")}
+              </span>
             </div>
 
             <Stagger className="flex flex-wrap gap-x-6 gap-y-3 md:justify-end">
               {expertise.map((item) => (
                 <StaggerItem key={item}>
-                  <span className="text-xs font-semibold text-charcoal">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-charcoal">
+                    <span className="h-1 w-1 bg-accent" aria-hidden="true" />
                     {item}
                   </span>
                 </StaggerItem>

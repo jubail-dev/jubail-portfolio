@@ -8,8 +8,13 @@ import "./globals.css";
 
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
+import { Preloader } from "@/components/layout/preloader";
 import { PublicOnly } from "@/components/layout/public-only";
-import { CustomCursor, PageTransition, ScrollProgress } from "@/components/motion";
+import {
+  PageTransition,
+  ScrollProgress,
+  SpotlightCursor,
+} from "@/components/motion";
 import { AppToaster } from "@/components/shared/toast";
 import { safeSettings } from "@/lib/public-data";
 import { getCanonicalBase, getSiteUrl } from "@/lib/site-url";
@@ -65,7 +70,6 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: "Jubail" }],
     creator: "Jubail",
     applicationName: "Jubail Portfolio",
-    icons: settings?.favicon ? { icon: settings.favicon } : undefined,
     alternates: canonical ? { canonical } : undefined,
     openGraph: {
       type: "website",
@@ -96,9 +100,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-ink font-sans text-charcoal">
+        {/* Sibling of PageTransition: one run per document load, never per route. */}
+        <Preloader />
+
         <Suspense fallback={null}>
           <ScrollProgress />
-          <CustomCursor />
+          <SpotlightCursor />
         </Suspense>
 
         <Suspense

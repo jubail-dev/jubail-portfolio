@@ -1,5 +1,5 @@
 export { AnimatedText } from "./animated-text";
-export { CustomCursor } from "./custom-cursor";
+export { SpotlightCursor } from "./spotlight-cursor";
 export { ImageReveal } from "./image-reveal";
 export { Magnetic } from "./magnetic";
 export { PageTransition } from "./page-transition";
