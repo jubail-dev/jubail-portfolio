@@ -99,7 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${manrope.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-ink font-sans text-charcoal">
+      <body className="min-h-full bg-background font-sans text-foreground">
         {/* Sibling of PageTransition: one run per document load, never per route. */}
         <Preloader />
 
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
 
         <Suspense
-          fallback={<div className="h-20 border-b border-line bg-ink" />}
+          fallback={<div className="h-20 border-b border-border bg-background" />}
         >
           <PublicOnly>
             <Navbar />
@@ -121,7 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
 
         <Suspense
-          fallback={<div className="h-64 border-t border-line bg-ink" />}
+          fallback={<div className="h-64 border-t border-border bg-background" />}
         >
           <PublicOnly>
             <Footer />

@@ -167,10 +167,10 @@ export function AchievementForm({
             accept="image/jpeg,image/png,image/webp,application/pdf"
             onChange={handleUpload}
             disabled={uploading}
-            className="file:mr-4 file:border-0 file:bg-accent file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white"
+            className="file:mr-4 file:border-0 file:bg-primary file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white"
           />
 
-          {uploading ? <p className="text-xs text-accent-bright">Uploading certificate...</p> : null}
+          {uploading ? <p className="text-xs text-primary">Uploading certificate...</p> : null}
 
           {certificateImage && certificateResourceType !== "raw" ? (
             <Image
@@ -179,7 +179,7 @@ export function AchievementForm({
               width={160}
               height={110}
               unoptimized
-              className="rounded-lg border border-line object-cover"
+              className="rounded-lg border border-border object-cover"
             />
           ) : null}
 
@@ -188,7 +188,7 @@ export function AchievementForm({
               href={certificateImage}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-accent hover:underline"
+              className="text-sm text-primary hover:underline"
             >
               View uploaded PDF certificate
             </a>
@@ -200,7 +200,7 @@ export function AchievementForm({
         <TextInput id="certificateLink" placeholder="https://..." {...form.register("certificateLink")} />
       </FormField>
 
-      <label className="flex items-center gap-3 text-sm text-charcoal">
+      <label className="flex items-center gap-3 text-sm text-foreground">
         <input type="checkbox" className="h-4 w-4 accent-accent" {...form.register("isActive")} />
         Active (visible publicly)
       </label>

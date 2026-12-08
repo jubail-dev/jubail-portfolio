@@ -50,35 +50,35 @@ export default async function Footer() {
   );
 
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="border-t border-[#2C4034] bg-dark-surface">
       <div className="mx-auto max-w-7xl px-5 pt-20 pb-10 sm:px-8 lg:px-10 lg:pt-28">
-        <Reveal className="grid gap-14 border-b border-line pb-16 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-20">
+        <Reveal className="grid gap-14 border-b border-[#2C4034] pb-16 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-20">
           <div>
-            <p className="eyebrow mb-5">Let&apos;s connect</p>
+            <p className="eyebrow !text-[#38B982] mb-5">Let&apos;s connect</p>
 
             <Link
               href="/#home"
               data-cursor-label="Home"
-              className="group inline-flex text-4xl font-bold tracking-[-0.06em] text-charcoal sm:text-5xl"
+              className="group inline-flex text-4xl font-bold tracking-[-0.06em] text-[#F2F5F0] sm:text-5xl"
             >
               {fullName}
-              <span className="text-accent transition-colors duration-300 group-hover:text-accent-bright">
+              <span className="text-[#38B982] transition-colors duration-300 group-hover:text-[#8FE6BC]">
                 .
               </span>
             </Link>
 
-            <p className="mt-4 text-sm font-semibold text-accent-bright">
+            <p className="mt-4 text-sm font-semibold text-[#38B982]">
               {designation}
             </p>
 
-            <p className="mt-5 max-w-md text-sm leading-7 text-muted">
+            <p className="mt-5 max-w-md text-sm leading-7 text-[#A1ADA4]">
               {settings?.websiteDescription ||
                 "Modern, responsive and user-friendly web experiences."}
             </p>
           </div>
 
           <div>
-            <h2 className="eyebrow mb-6">Index</h2>
+            <h2 className="eyebrow !text-[#38B982] mb-6">Index</h2>
 
             <nav aria-label="Footer navigation">
               <Stagger className="flex flex-col gap-3">
@@ -86,9 +86,9 @@ export default async function Footer() {
                   <StaggerItem key={link.label}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors duration-300 hover:text-charcoal"
+                      className="group inline-flex items-center gap-2 text-sm font-semibold text-[#A1ADA4] transition-colors duration-300 hover:text-[#F2F5F0]"
                     >
-                      <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-5" />
+                      <span className="h-px w-0 bg-[#38B982] transition-all duration-300 group-hover:w-5" />
                       {link.label}
                       <ArrowUpRight
                         size={13}
@@ -102,7 +102,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h2 className="eyebrow mb-6">Elsewhere</h2>
+            <h2 className="eyebrow !text-[#38B982] mb-6">Elsewhere</h2>
 
             {socialLinks.length > 0 ? (
               <Stagger className="flex flex-wrap gap-3">
@@ -114,7 +114,7 @@ export default async function Footer() {
                       rel="noopener noreferrer"
                       aria-label={label}
                       data-cursor-label={label}
-                      className="group flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-white"
+                      className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#2C4034] text-[#A1ADA4] transition-all duration-300 hover:-translate-y-1 hover:border-[#38B982] hover:bg-[#38B982]-strong hover:text-[#101714]"
                     >
                       <Icon size={17} />
                     </a>
@@ -122,7 +122,7 @@ export default async function Footer() {
                 ))}
               </Stagger>
             ) : (
-              <p className="text-sm leading-7 text-muted">
+              <p className="text-sm leading-7 text-[#A1ADA4]">
                 Social profiles will appear here once published.
               </p>
             )}
@@ -130,7 +130,7 @@ export default async function Footer() {
             {profile?.email ? (
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-8 inline-flex items-center gap-2 border-b border-line pb-1 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent"
+                className="mt-8 inline-flex items-center gap-2 border-b border-[#2C4034] pb-1 text-sm font-semibold text-[#F2F5F0] transition-colors hover:border-[#38B982] hover:text-[#8FE6BC]"
               >
                 {profile.email}
                 <ArrowUpRight size={14} />
@@ -140,16 +140,16 @@ export default async function Footer() {
         </Reveal>
 
         <Reveal className="flex flex-col items-start justify-between gap-5 pt-8 sm:flex-row sm:items-center">
-          <p className="text-xs text-muted">
+          <p className="text-xs text-[#A1ADA4]">
             © {year} {fullName}. All rights reserved.
           </p>
 
           <Link
             href="/#home"
-            className="group inline-flex items-center gap-3 text-xs font-semibold text-muted transition-colors hover:text-accent"
+            className="group inline-flex items-center gap-3 text-xs font-semibold text-[#A1ADA4] transition-colors hover:text-[#8FE6BC]"
           >
             Back to Top
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#2C4034] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#38B982] group-hover:bg-[#38B982]-strong group-hover:text-[#101714]">
               <ArrowUp size={15} />
             </span>
           </Link>

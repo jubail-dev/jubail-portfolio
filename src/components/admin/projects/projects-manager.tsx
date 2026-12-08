@@ -265,7 +265,7 @@ export function ProjectsManager() {
         action={
           <Link
             href="/admin/projects/add"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
           >
             <Plus size={16} />
             Add Project
@@ -283,12 +283,12 @@ export function ProjectsManager() {
 
       {state.status === "ready" ? (
         <>
-          <div className="mb-6 grid gap-4 rounded-xl border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-6 grid gap-4 rounded-xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
             <FormField label="Search" htmlFor="project-search">
               <div className="relative">
                 <Search
                   size={16}
-                  className="absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+                  className="absolute top-1/2 left-3 -translate-y-1/2 text-foreground-muted"
                 />
                 <TextInput
                   id="project-search"
@@ -353,9 +353,9 @@ export function ProjectsManager() {
               {visibleProjects.map((project) => (
                 <article
                   key={project._id}
-                  className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center"
+                  className="flex flex-col gap-5 rounded-xl border border-border bg-surface p-5 sm:flex-row sm:items-center"
                 >
-                  <div className="relative h-24 w-full shrink-0 overflow-hidden rounded-lg border border-line bg-surface-raised sm:w-40">
+                  <div className="relative h-24 w-full shrink-0 overflow-hidden rounded-lg border border-border bg-surface-elevated sm:w-40">
                     {project.coverImage ? (
                       <Image
                         src={project.coverImage}
@@ -370,7 +370,7 @@ export function ProjectsManager() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-charcoal">
+                      <h2 className="text-base font-semibold text-foreground">
                         {project.title}
                       </h2>
 
@@ -391,11 +391,11 @@ export function ProjectsManager() {
                       ) : null}
                     </div>
 
-                    <p className="mt-2 line-clamp-2 text-sm text-muted">
+                    <p className="mt-2 line-clamp-2 text-sm text-foreground-muted">
                       {project.shortDescription}
                     </p>
 
-                    <p className="mt-2 text-xs text-muted">
+                    <p className="mt-2 text-xs text-foreground-muted">
                       {project.category}
                     </p>
                   </div>
@@ -436,7 +436,7 @@ export function ProjectsManager() {
 
                     <Link
                       href={`/admin/projects/${project._id}/edit`}
-                      className="inline-flex items-center rounded-full border border-line px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent"
+                      className="inline-flex items-center rounded-full border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong"
                     >
                       Edit
                     </Link>

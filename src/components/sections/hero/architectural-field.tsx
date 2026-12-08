@@ -51,18 +51,18 @@ export function ArchitecturalField() {
         className="absolute inset-0"
         style={{ x: guidesX, y: guidesY }}
       >
-        <span className="absolute left-[6%] top-0 h-full w-px bg-line/70" />
-        <span className="absolute left-[34%] top-0 hidden h-full w-px bg-line/50 sm:block" />
-        <span className="absolute right-[9%] top-0 hidden h-full w-px bg-line/60 lg:block" />
+        <span className="absolute left-[6%] top-0 h-full w-px bg-border/70" />
+        <span className="absolute left-[34%] top-0 hidden h-full w-px bg-border/50 sm:block" />
+        <span className="absolute right-[9%] top-0 hidden h-full w-px bg-border/60 lg:block" />
 
-        <span className="absolute left-0 top-[18%] h-px w-full bg-line/60" />
-        <span className="absolute left-0 bottom-[14%] hidden h-px w-full bg-line/50 sm:block" />
+        <span className="absolute left-0 top-[18%] h-px w-full bg-border/60" />
+        <span className="absolute left-0 bottom-[14%] hidden h-px w-full bg-border/50 sm:block" />
 
-        <span className="absolute left-[6%] top-[18%] h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 bg-accent/50" />
-        <span className="absolute right-[9%] bottom-[14%] hidden h-[5px] w-[5px] translate-x-1/2 translate-y-1/2 bg-accent/35 lg:block" />
+        <span className="absolute left-[6%] top-[18%] h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 bg-primary/50" />
+        <span className="absolute right-[9%] bottom-[14%] hidden h-[5px] w-[5px] translate-x-1/2 translate-y-1/2 bg-primary/35 lg:block" />
 
-        <span className="absolute left-[6%] top-[30%] hidden h-10 w-px bg-accent/25 lg:block" />
-        <span className="absolute left-[6%] top-[30%] hidden h-px w-6 bg-accent/25 lg:block" />
+        <span className="absolute left-[6%] top-[30%] hidden h-10 w-px bg-primary/25 lg:block" />
+        <span className="absolute left-[6%] top-[30%] hidden h-px w-6 bg-primary/25 lg:block" />
       </motion.div>
 
       {/* Layer 02 — one slow orbital arc with a travelling emerald node */}
@@ -71,12 +71,12 @@ export function ArchitecturalField() {
         style={{ x: orbitX, y: orbitY }}
       >
         <motion.span
-          className="absolute inset-0 rounded-full border border-line/70 border-b-transparent border-l-transparent"
+          className="absolute inset-0 rounded-full border border-border/70 border-b-transparent border-l-transparent"
           animate={reduceMotion ? undefined : { rotate: 360 }}
           transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
         />
-        <span className="absolute right-[9%] top-[10%] h-2 w-2 rounded-full bg-accent/45" />
-        <span className="absolute bottom-[9%] left-[16%] h-1.5 w-1.5 bg-accent/25" />
+        <span className="absolute right-[9%] top-[10%] h-2 w-2 rounded-full bg-primary/45" />
+        <span className="absolute bottom-[9%] left-[16%] h-1.5 w-1.5 bg-primary/25" />
       </motion.div>
 
       {/* Layer 03 — modular masses drifting on individual slow cycles */}
@@ -85,7 +85,7 @@ export function ArchitecturalField() {
         style={{ x: modulesX, y: modulesY }}
       >
         <motion.span
-          className="absolute left-[9%] top-[26%] h-14 w-14 border border-line/70"
+          className="absolute left-[9%] top-[26%] h-14 w-14 border border-border/70"
           animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
           transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -95,7 +95,7 @@ export function ArchitecturalField() {
           transition={{ duration: 21, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.span
-          className="absolute bottom-[18%] left-[52%] hidden h-9 w-9 border border-line/60 lg:block"
+          className="absolute bottom-[18%] left-[52%] hidden h-9 w-9 border border-border/60 lg:block"
           animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
         />

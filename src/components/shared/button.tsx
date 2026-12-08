@@ -10,15 +10,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-bright",
+  primary: "bg-primary text-primary-foreground hover:bg-primary-strong",
   secondary:
-    "border border-line bg-surface text-charcoal hover:border-accent hover:text-accent",
-  ghost: "text-muted hover:bg-white/5 hover:text-charcoal",
+    "border border-border bg-surface text-foreground hover:border-primary hover:text-primary-strong",
+  ghost: "text-foreground-muted hover:bg-surface-muted hover:text-foreground",
   danger:
-    "border border-red-500/40 bg-red-500/10 text-red-700 hover:bg-red-500/20",
+    "border border-destructive/40 bg-destructive-soft text-destructive hover:bg-destructive/15",
 };
 
 const sizes: Record<ButtonSize, string> = {

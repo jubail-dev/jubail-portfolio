@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 
 const controlBase =
-  "w-full rounded-lg border border-line bg-surface px-4 py-3 text-sm text-charcoal caret-accent placeholder:text-muted/70 transition-colors focus:border-accent focus:ring-2 focus:ring-accent aria-[invalid=true]:border-red-500";
+  "w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground caret-primary placeholder:text-foreground-muted transition-colors focus:border-primary focus:ring-2 focus:ring-focus-ring aria-[invalid=true]:border-destructive";
 
 type TextInputProps = ComponentProps<"input"> & {
   invalid?: boolean;

@@ -35,23 +35,23 @@ export function MostViewedProjects({
             className="group block"
           >
             <div className="mb-2 flex items-center justify-between gap-3">
-              <span className="flex min-w-0 items-center gap-2 text-sm text-charcoal transition-colors group-hover:text-accent">
-                <span className="text-xs text-muted">
+              <span className="flex min-w-0 items-center gap-2 text-sm text-foreground transition-colors group-hover:text-primary-strong">
+                <span className="text-xs text-foreground-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <span className="truncate">{project.title}</span>
               </span>
 
-              <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
+              <span className="flex shrink-0 items-center gap-2 text-xs text-foreground-muted">
                 {project.totalViews}
                 <ArrowUpRight size={14} />
               </span>
             </div>
 
-            <div className="h-1.5 overflow-hidden rounded-full bg-line">
+            <div className="h-1.5 overflow-hidden rounded-full bg-border">
               <div
-                className="h-full rounded-full bg-accent"
+                className="h-full rounded-full bg-primary"
                 style={{ width: `${width}%` }}
               />
             </div>
@@ -59,8 +59,8 @@ export function MostViewedProjects({
         );
       })}
 
-      <p className="flex items-center gap-2 text-[11px] text-muted">
-        <TrendingUp size={14} className="text-accent" />
+      <p className="flex items-center gap-2 text-[11px] text-foreground-muted">
+        <TrendingUp size={14} className="text-primary" />
         Tracked from real project view events.
       </p>
     </div>

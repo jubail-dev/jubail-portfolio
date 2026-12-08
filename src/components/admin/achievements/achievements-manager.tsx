@@ -122,12 +122,12 @@ export function AchievementsManager() {
         ) : (
           <div className="grid gap-4 lg:grid-cols-2">
             {state.items.map((item) => (
-              <article key={item._id} className="rounded-xl border border-line bg-surface p-6">
+              <article key={item._id} className="rounded-xl border border-border bg-surface p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-base font-semibold text-charcoal">{item.title}</h2>
-                    <p className="mt-1 text-sm text-accent-bright">{item.issuingOrganization}</p>
-                    <p className="mt-1 text-xs text-muted">{item.date}</p>
+                    <h2 className="text-base font-semibold text-foreground">{item.title}</h2>
+                    <p className="mt-1 text-sm text-primary">{item.issuingOrganization}</p>
+                    <p className="mt-1 text-xs text-foreground-muted">{item.date}</p>
                   </div>
                   <Badge tone={item.isActive ? "success" : "neutral"}>
                     {item.isActive ? "Active" : "Inactive"}
@@ -141,7 +141,7 @@ export function AchievementsManager() {
                     width={200}
                     height={130}
                     unoptimized
-                    className="mt-4 rounded-lg border border-line object-cover"
+                    className="mt-4 rounded-lg border border-border object-cover"
                   />
                 ) : null}
 
@@ -150,13 +150,13 @@ export function AchievementsManager() {
                     href={item.certificateLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-block text-sm text-accent hover:underline"
+                    className="mt-4 inline-block text-sm text-primary hover:underline"
                   >
                     View certificate link
                   </a>
                 ) : null}
 
-                <div className="mt-6 flex gap-2 border-t border-line pt-5">
+                <div className="mt-6 flex gap-2 border-t border-border pt-5">
                   <Button variant="secondary" size="sm" onClick={() => setEditing(item)}>
                     Edit
                   </Button>

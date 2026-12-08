@@ -37,29 +37,29 @@ export function RecentMessages({ messages }: { messages: ContactMessage[] }) {
         >
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="truncate text-sm font-medium text-charcoal transition-colors group-hover:text-accent">
+              <p className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-primary-strong">
                 {message.fullName}
               </p>
 
               {!message.isRead ? <Badge tone="accent">New</Badge> : null}
             </div>
 
-            <p className="mt-1 truncate text-xs text-muted">
+            <p className="mt-1 truncate text-xs text-foreground-muted">
               {message.subject}
             </p>
 
-            <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted/80">
+            <p className="mt-2 line-clamp-2 text-xs leading-5 text-foreground-muted">
               {message.message}
             </p>
 
-            <p className="mt-2 text-[11px] uppercase tracking-wider text-muted">
+            <p className="mt-2 text-[11px] uppercase tracking-wider text-foreground-muted">
               {formatDate(message.createdAt)}
             </p>
           </div>
 
           <ArrowUpRight
             size={16}
-            className="mt-1 shrink-0 text-muted transition-colors group-hover:text-accent"
+            className="mt-1 shrink-0 text-foreground-muted transition-colors group-hover:text-primary-strong"
           />
         </Link>
       ))}

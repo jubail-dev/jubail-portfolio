@@ -105,7 +105,7 @@ export function SkillForm({
           />
         </FormField>
 
-        <label className="flex items-center gap-3 self-end pb-3 text-sm text-charcoal">
+        <label className="flex items-center gap-3 self-end pb-3 text-sm text-foreground">
           <input
             type="checkbox"
             className="h-4 w-4 accent-accent"

@@ -115,8 +115,8 @@ export function SkillsManager() {
         state.items.length === 0 ? (
           <EmptyState title="No skills yet" description="Add your first skill to get started." />
         ) : (
-          <div className="overflow-hidden rounded-xl border border-line bg-surface">
-            <div className="hidden grid-cols-[2fr_1.5fr_0.6fr_0.7fr_1fr] gap-4 border-b border-line px-6 py-4 text-xs uppercase tracking-wider text-muted md:grid">
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
+            <div className="hidden grid-cols-[2fr_1.5fr_0.6fr_0.7fr_1fr] gap-4 border-b border-border px-6 py-4 text-xs uppercase tracking-wider text-foreground-muted md:grid">
               <span>Name</span>
               <span>Category</span>
               <span>Order</span>
@@ -127,11 +127,11 @@ export function SkillsManager() {
             {state.items.map((skill) => (
               <div
                 key={skill._id}
-                className="grid gap-4 border-b border-line px-6 py-4 last:border-b-0 md:grid-cols-[2fr_1.5fr_0.6fr_0.7fr_1fr] md:items-center"
+                className="grid gap-4 border-b border-border px-6 py-4 last:border-b-0 md:grid-cols-[2fr_1.5fr_0.6fr_0.7fr_1fr] md:items-center"
               >
-                <p className="text-sm font-medium text-charcoal">{skill.name}</p>
-                <p className="text-sm text-muted">{skill.category}</p>
-                <p className="text-sm text-muted">{skill.displayOrder}</p>
+                <p className="text-sm font-medium text-foreground">{skill.name}</p>
+                <p className="text-sm text-foreground-muted">{skill.category}</p>
+                <p className="text-sm text-foreground-muted">{skill.displayOrder}</p>
                 <div>
                   <Badge tone={skill.isActive ? "success" : "neutral"}>
                     {skill.isActive ? "Active" : "Inactive"}

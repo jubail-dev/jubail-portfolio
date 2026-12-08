@@ -58,12 +58,12 @@ export function ProjectsExplorer({ projects }: { projects: ProjectRecord[] }) {
 
   return (
     <div>
-      <div className="mb-12 grid gap-4 rounded-card border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-12 grid gap-4 rounded-card border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
         <FormField label="Search" htmlFor="projects-search">
           <div className="relative">
             <Search
               size={16}
-              className="absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+              className="absolute top-1/2 left-3 -translate-y-1/2 text-foreground-muted"
             />
             <TextInput
               id="projects-search"
@@ -144,14 +144,14 @@ export function ProjectsExplorer({ projects }: { projects: ProjectRecord[] }) {
                 initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.5, ease: EASE_EXPO }}
-                className="group min-w-0 overflow-hidden rounded-card border border-line bg-surface transition-colors duration-500 hover:border-accent/50 hover:shadow-lift"
+                className="group min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-500 hover:border-accent/50 hover:shadow-lift"
               >
                 <Link
                   href={`/projects/${project.slug}`}
                   data-cursor-label="View project"
                   className="block"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface-raised">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface-elevated">
                     {project.coverImage ? (
                       <Image
                         src={project.coverImage}
@@ -166,16 +166,16 @@ export function ProjectsExplorer({ projects }: { projects: ProjectRecord[] }) {
 
                   <div className="p-6">
                     <div className="mb-4 flex items-center justify-between gap-3">
-                      <h2 className="text-xl font-semibold text-charcoal transition-colors duration-300 group-hover:text-accent">
+                      <h2 className="text-xl font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-strong">
                         {project.title}
                       </h2>
                       <ArrowUpRight
                         size={20}
-                        className="shrink-0 text-muted transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
+                        className="shrink-0 text-foreground-muted transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-strong"
                       />
                     </div>
 
-                    <p className="mb-6 line-clamp-3 text-sm leading-7 text-muted">
+                    <p className="mb-6 line-clamp-3 text-sm leading-7 text-foreground-muted">
                       {project.shortDescription}
                     </p>
 
@@ -183,7 +183,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectRecord[] }) {
                       {(project.technologies ?? []).slice(0, 5).map((item) => (
                         <span
                           key={item}
-                          className="rounded-field border border-line px-3 py-1.5 text-xs text-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent-bright"
+                          className="rounded-field border border-border px-3 py-1.5 text-xs text-foreground-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-primary-strong"
                         >
                           {item}
                         </span>
@@ -203,7 +203,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectRecord[] }) {
               type="button"
               onClick={() => setVisibleCount((count) => count + 9)}
               data-cursor-label="Load more"
-              className="rounded-full border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent active:scale-[0.98]"
+              className="rounded-full border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-primary-strong active:scale-[0.98]"
             >
               Load more projects ({remaining} remaining)
             </button>

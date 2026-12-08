@@ -54,11 +54,11 @@ function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-line bg-surface p-6">
+    <section className="rounded-xl border border-border bg-surface p-6">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-charcoal">{title}</h2>
+        <h2 className="text-lg font-semibold text-foreground">{title}</h2>
         {description ? (
-          <p className="mt-1 text-xs text-muted">{description}</p>
+          <p className="mt-1 text-xs text-foreground-muted">{description}</p>
         ) : null}
       </div>
       {children}
@@ -67,7 +67,7 @@ function Panel({
 }
 
 const actionLinkClass =
-  "inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright";
+  "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong";
 
 export function AdminDashboard() {
   const [state, setState] = useState<DashboardState>({
@@ -180,15 +180,15 @@ export function AdminDashboard() {
     <div>
       <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent-bright">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
             Overview
           </p>
 
-          <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
-            Good to see you<span className="text-accent-bright">.</span>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Good to see you<span className="text-primary">.</span>
           </h1>
 
-          <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
+          <p className="mt-3 max-w-xl text-sm leading-7 text-foreground-muted">
             A live snapshot of your portfolio activity and content. Every
             available number comes from the API.
           </p>
@@ -197,7 +197,7 @@ export function AdminDashboard() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/admin/projects/add"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
           >
             <Plus size={16} />
             Add Project

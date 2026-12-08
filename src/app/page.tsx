@@ -26,7 +26,7 @@ function HomeFallback() {
     <section className="flex min-h-[calc(100vh-5rem)] items-center justify-center px-6">
       <div className="text-center">
         <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-        <p className="mt-5 text-sm text-muted">Loading portfolio...</p>
+        <p className="mt-5 text-sm text-foreground-muted">Loading portfolio...</p>
       </div>
     </section>
   );

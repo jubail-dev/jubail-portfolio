@@ -23,27 +23,27 @@ export default function FeaturedProjects({
   return (
     <section
       id="projects"
-      className="relative scroll-mt-20 overflow-hidden border-b border-line bg-surface px-5 py-24 sm:px-8 lg:px-10 lg:py-36"
+      className="relative scroll-mt-20 overflow-hidden border-b border-border bg-surface px-5 py-24 sm:px-8 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16 flex flex-col justify-between gap-8 border-b border-line pb-8 lg:flex-row lg:items-end">
+        <Reveal className="mb-16 flex flex-col justify-between gap-8 border-b border-border pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-8 bg-accent" />
+              <span className="h-px w-8 bg-primary" />
               <p className="eyebrow">Selected Work</p>
             </div>
 
-            <h2 className="display-heading text-4xl text-charcoal sm:text-5xl lg:text-6xl">
+            <h2 className="display-heading text-4xl text-foreground sm:text-5xl lg:text-6xl">
               <AnimatedText text="Ideas brought" />
               <br />
               <AnimatedText
                 text="to life."
                 delay={0.1}
-                className="font-serif font-normal italic text-accent-bright"
+                className="font-serif font-normal italic text-primary"
               />
             </h2>
 
-            <p className="text-pretty mt-6 max-w-lg text-sm leading-7 text-muted sm:text-base">
+            <p className="text-pretty mt-6 max-w-lg text-sm leading-7 text-foreground-muted sm:text-base">
               A selection of projects where thoughtful design meets
               functional development, turning ideas into meaningful
               digital experiences.
@@ -53,7 +53,7 @@ export default function FeaturedProjects({
           <Link
             href="/projects"
             data-cursor-label="All work"
-            className="group inline-flex w-fit items-center gap-3 border-b border-accent/40 pb-2 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright"
+            className="group inline-flex w-fit items-center gap-3 border-b border-accent/40 pb-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong"
           >
             Explore all projects
             <ArrowUpRight
@@ -64,16 +64,16 @@ export default function FeaturedProjects({
         </Reveal>
 
         {featured.length === 0 ? (
-          <div className="rounded-card border border-dashed border-line bg-ink px-6 py-16 text-center">
+          <div className="rounded-card border border-dashed border-border bg-background px-6 py-16 text-center">
             <FolderCode
               size={34}
               strokeWidth={1.4}
-              className="mx-auto text-accent-bright"
+              className="mx-auto text-primary"
             />
-            <h3 className="mt-5 text-lg font-semibold text-charcoal">
+            <h3 className="mt-5 text-lg font-semibold text-foreground">
               Projects coming soon
             </h3>
-            <p className="mt-2 text-sm leading-7 text-muted">
+            <p className="mt-2 text-sm leading-7 text-foreground-muted">
               Featured projects will appear here once published.
             </p>
           </div>
@@ -98,7 +98,7 @@ export default function FeaturedProjects({
                       href={`/projects/${project.slug}`}
                       aria-label={`View ${project.title} project details`}
                       data-cursor-label="View project"
-                      className="relative block overflow-hidden rounded-card border border-line bg-ink"
+                      className="relative block overflow-hidden rounded-card border border-border bg-background"
                     >
                       <ImageReveal>
                         <ViewTransition name={`project-image-${project.slug}`}>
@@ -125,7 +125,7 @@ export default function FeaturedProjects({
                                 <FolderCode
                                   size={42}
                                   strokeWidth={1.2}
-                                  className="text-accent/60"
+                                  className="text-primary"
                                 />
                               </div>
                             )}
@@ -137,7 +137,7 @@ export default function FeaturedProjects({
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
-                      <span className="absolute right-4 bottom-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-accent text-white opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="absolute right-4 bottom-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-primary text-white opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                         <ArrowUpRight size={19} />
                       </span>
                     </Link>
@@ -145,7 +145,7 @@ export default function FeaturedProjects({
                     <div className="pt-6">
                       <div className="flex items-start justify-between gap-3">
                         <h3
-                          className={`font-semibold tracking-tight text-charcoal transition-colors duration-300 group-hover:text-accent ${
+                          className={`font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary-strong ${
                             isLead
                               ? "text-2xl sm:text-3xl lg:text-4xl"
                               : "text-xl sm:text-2xl"
@@ -153,12 +153,12 @@ export default function FeaturedProjects({
                         >
                           {project.title}
                         </h3>
-                        <span className="shrink-0 pt-1 font-mono text-[10px] tracking-wider text-muted">
+                        <span className="shrink-0 pt-1 font-mono text-[10px] tracking-wider text-foreground-muted">
                           PROJECT {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>
 
-                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-muted">
+                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-foreground-muted">
                         {project.shortDescription}
                       </p>
 
@@ -167,7 +167,7 @@ export default function FeaturedProjects({
                           {project.technologies.slice(0, 5).map((technology) => (
                             <span
                               key={technology}
-                              className="rounded-field border border-line bg-ink px-3 py-1.5 text-[11px] font-medium text-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent-bright"
+                              className="rounded-field border border-border bg-background px-3 py-1.5 text-[11px] font-medium text-foreground-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-primary-strong"
                             >
                               {technology}
                             </span>
@@ -177,7 +177,7 @@ export default function FeaturedProjects({
 
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright"
+                        className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-strong"
                       >
                         View project details
                         <ArrowRight
@@ -193,12 +193,12 @@ export default function FeaturedProjects({
           </Stagger>
         )}
 
-        <Reveal className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-line pt-8 sm:flex-row sm:items-center">
+        <Reveal className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-border pt-8 sm:flex-row sm:items-center">
           <div>
-            <p className="text-lg font-semibold tracking-tight text-charcoal">
+            <p className="text-lg font-semibold tracking-tight text-foreground">
               Interested in seeing more?
             </p>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1 text-sm text-foreground-muted">
               Explore the complete collection of my work and experiments.
             </p>
           </div>
@@ -206,7 +206,7 @@ export default function FeaturedProjects({
           <Link
             href="/projects"
             data-cursor-label="Browse"
-            className="group inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-bright hover:shadow-lift"
+            className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-strong hover:shadow-lift"
           >
             View All Projects
             <ArrowUpRight

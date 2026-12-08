@@ -24,7 +24,7 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const fileInputClass =
-  "w-full rounded-lg border border-line bg-surface px-4 py-3 text-sm text-charcoal file:mr-4 file:border-0 file:bg-accent file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white";
+  "w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground file:mr-4 file:border-0 file:bg-primary file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white";
 
 function toFormValues(profile: PublicProfile | null): ProfileFormValues {
   return {
@@ -253,7 +253,7 @@ export function ProfileForm() {
                 width={140}
                 height={170}
                 unoptimized
-                className="rounded-lg border border-line object-cover"
+                className="rounded-lg border border-border object-cover"
               />
             ) : null}
           </div>
@@ -264,14 +264,14 @@ export function ProfileForm() {
             <TextInput id="resume" type="file" accept="application/pdf" onChange={handleResumeUpload} disabled={uploading !== null} className={fileInputClass} />
 
             {resumePDF ? (
-              <a href={resumePDF} target="_blank" rel="noopener noreferrer" className="text-sm text-accent hover:underline">
+              <a href={resumePDF} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
                 View current resume
               </a>
             ) : (
-              <p className="text-xs text-muted">No resume uploaded yet.</p>
+              <p className="text-xs text-foreground-muted">No resume uploaded yet.</p>
             )}
 
-            {uploading ? <p className="text-xs text-accent-bright">Uploading...</p> : null}
+            {uploading ? <p className="text-xs text-primary">Uploading...</p> : null}
           </div>
         </FormField>
       </div>

@@ -88,22 +88,22 @@ export function FormField({
     <div className="flex flex-col gap-2">
       <label
         htmlFor={htmlFor}
-        className="text-sm font-medium text-charcoal"
+        className="text-sm font-medium text-foreground"
       >
         {label}
-        {required ? <span className="ml-1 text-accent">*</span> : null}
+        {required ? <span className="ml-1 text-primary">*</span> : null}
       </label>
 
       {associateControl(children, describedBy, Boolean(error), htmlFor)}
 
       {hint && !error ? (
-        <p id={hintId} className="text-xs text-muted">
+        <p id={hintId} className="text-xs text-foreground-muted">
           {hint}
         </p>
       ) : null}
 
       {error ? (
-        <p id={errorId} role="alert" className="text-xs text-red-600">
+        <p id={errorId} role="alert" className="text-xs text-destructive">
           {error}
         </p>
       ) : null}

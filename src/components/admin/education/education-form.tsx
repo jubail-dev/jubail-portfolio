@@ -116,7 +116,7 @@ export function EducationForm({
         <TextareaInput id="academicAchievements" rows={4} {...form.register("academicAchievements")} />
       </FormField>
 
-      <label className="flex items-center gap-3 text-sm text-charcoal">
+      <label className="flex items-center gap-3 text-sm text-foreground">
         <input type="checkbox" className="h-4 w-4 accent-accent" {...form.register("isActive")} />
         Active (visible publicly)
       </label>

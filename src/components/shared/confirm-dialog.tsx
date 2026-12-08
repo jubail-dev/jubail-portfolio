@@ -33,7 +33,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-overlay p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onCancel();
@@ -47,17 +47,17 @@ export function ConfirmDialog({
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-description"
         tabIndex={-1}
-        className="w-full max-w-md rounded-2xl border border-line bg-surface p-7 shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-border bg-surface p-7 shadow-2xl"
       >
-        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-red-500/30 bg-red-500/10 text-red-700">
+        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-destructive/30 bg-destructive-soft text-destructive">
           <AlertTriangle size={20} />
         </div>
 
-        <h2 id="confirm-dialog-title" className="text-xl font-semibold text-charcoal">
+        <h2 id="confirm-dialog-title" className="text-xl font-semibold text-foreground">
           {title}
         </h2>
 
-        <p id="confirm-dialog-description" className="mt-3 text-sm leading-6 text-muted">
+        <p id="confirm-dialog-description" className="mt-3 text-sm leading-6 text-foreground-muted">
           {description}
         </p>
 

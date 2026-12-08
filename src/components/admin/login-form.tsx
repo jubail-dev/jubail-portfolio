@@ -46,43 +46,43 @@ export function LoginForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink px-5 py-16 sm:px-8">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-2">
-        <section className="relative hidden flex-col justify-between border-r border-line bg-surface-raised p-10 lg:flex">
-          <Link href="/" className="text-xl font-bold tracking-wider text-charcoal">
-            JUBAIL<span className="text-accent-bright">.</span>
+    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-16 sm:px-8">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface lg:grid-cols-2">
+        <section className="relative hidden flex-col justify-between border-r border-border bg-surface-elevated p-10 lg:flex">
+          <Link href="/" className="text-xl font-bold tracking-wider text-foreground">
+            JUBAIL<span className="text-primary">.</span>
           </Link>
 
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent-bright">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
               Private Access
             </p>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-charcoal">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground">
               Portfolio management,
-              <span className="block text-accent-bright">
+              <span className="block text-primary">
                 behind one secure door.
               </span>
             </h2>
-            <p className="mt-6 max-w-md text-sm leading-7 text-muted">
+            <p className="mt-6 max-w-md text-sm leading-7 text-foreground-muted">
               Sign in with the owner account to manage projects, messages, and
               website content. Public visitors never see this area.
             </p>
           </div>
 
-          <p className="text-xs text-muted">
+          <p className="text-xs text-foreground-muted">
             Authorized owner access only.
           </p>
         </section>
 
         <section className="p-8 sm:p-10">
           <div className="mb-9">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent-bright">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
               Admin Login
             </p>
-            <h1 className="text-3xl font-bold tracking-tight text-charcoal">
-              Welcome back<span className="text-accent-bright">.</span>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground">
+              Welcome back<span className="text-primary">.</span>
             </h1>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-sm text-foreground-muted">
               Use the owner credentials configured on the server.
             </p>
           </div>
@@ -102,7 +102,7 @@ export function LoginForm() {
               <div className="relative">
                 <Mail
                   size={17}
-                  className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+                  className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-foreground-muted"
                 />
                 <TextInput
                   id="email"
@@ -128,7 +128,7 @@ export function LoginForm() {
               <div className="relative">
                 <LockKeyhole
                   size={17}
-                  className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+                  className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-foreground-muted"
                 />
                 <TextInput
                   id="password"
@@ -149,7 +149,7 @@ export function LoginForm() {
                   type="button"
                   onClick={() => setShowPassword((current) => !current)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1.5 text-muted transition-colors hover:text-charcoal"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1.5 text-foreground-muted transition-colors hover:text-foreground"
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
@@ -159,7 +159,7 @@ export function LoginForm() {
             {rootError ? (
               <p
                 role="alert"
-                className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700"
+                className="rounded-lg border border-destructive/30 bg-destructive-soft px-4 py-3 text-sm text-destructive"
               >
                 {rootError}
               </p>
@@ -176,7 +176,7 @@ export function LoginForm() {
 
           <Link
             href="/"
-            className="mt-8 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent-bright"
+            className="mt-8 inline-flex items-center gap-2 text-sm text-foreground-muted transition-colors hover:text-primary-strong"
           >
             <ArrowLeft size={16} />
             Back to portfolio

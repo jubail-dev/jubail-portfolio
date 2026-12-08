@@ -121,31 +121,31 @@ export function EducationManager() {
         ) : (
           <div className="grid gap-4 lg:grid-cols-2">
             {state.items.map((item) => (
-              <article key={item._id} className="rounded-xl border border-line bg-surface p-6">
+              <article key={item._id} className="rounded-xl border border-border bg-surface p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-base font-semibold text-charcoal">{item.institutionName}</h2>
-                    <p className="mt-1 text-sm text-accent-bright">{item.degreeProgram}</p>
-                    <p className="mt-1 text-xs text-muted">{item.departmentSubject}</p>
+                    <h2 className="text-base font-semibold text-foreground">{item.institutionName}</h2>
+                    <p className="mt-1 text-sm text-primary">{item.degreeProgram}</p>
+                    <p className="mt-1 text-xs text-foreground-muted">{item.departmentSubject}</p>
                   </div>
                   <Badge tone={item.isActive ? "success" : "neutral"}>
                     {item.isActive ? "Active" : "Inactive"}
                   </Badge>
                 </div>
 
-                <p className="mt-4 text-xs text-muted">
+                <p className="mt-4 text-xs text-foreground-muted">
                   {item.studyDuration} · {item.currentStatus} · Order {item.displayOrder}
                 </p>
 
                 {item.academicAchievements.length > 0 ? (
-                  <ul className="mt-4 list-disc space-y-1 pl-5 text-xs leading-6 text-muted">
+                  <ul className="mt-4 list-disc space-y-1 pl-5 text-xs leading-6 text-foreground-muted">
                     {item.academicAchievements.map((achievement, index) => (
                       <li key={`${achievement}-${index}`}>{achievement}</li>
                     ))}
                   </ul>
                 ) : null}
 
-                <div className="mt-6 flex gap-2 border-t border-line pt-5">
+                <div className="mt-6 flex gap-2 border-t border-border pt-5">
                   <Button variant="secondary" size="sm" onClick={() => setEditing(item)}>
                     Edit
                   </Button>

@@ -91,7 +91,7 @@ export default function Navbar() {
 
     return [
       "relative py-2 text-[11px] font-bold uppercase tracking-[0.13em] transition-colors duration-300",
-      isActive ? "text-accent" : "text-muted hover:text-charcoal",
+      isActive ? "text-primary" : "text-foreground-muted hover:text-foreground",
     ].join(" ");
   };
 
@@ -101,7 +101,7 @@ export default function Navbar() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[130] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[130] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
@@ -113,8 +113,8 @@ export default function Navbar() {
         className={[
           "sticky top-0 z-50 border-b transition-colors duration-500",
           isScrolled
-            ? "border-line/70 bg-ink/90 shadow-[0_10px_40px_-34px_rgba(23,26,24,0.55)] backdrop-blur-xl"
-            : "border-line/50 bg-ink/70 backdrop-blur-md",
+            ? "border-border/70 bg-background/90 shadow-[0_10px_40px_-34px_rgba(23,26,24,0.55)] backdrop-blur-xl"
+            : "border-border/50 bg-background/70 backdrop-blur-md",
         ].join(" ")}
       >
         <nav
@@ -125,11 +125,11 @@ export default function Navbar() {
             href="/#home"
             onClick={closeMenu}
             aria-label="Jubail - Home"
-            className="group shrink-0 text-xl font-extrabold tracking-[-0.07em] text-charcoal"
+            className="group shrink-0 text-xl font-extrabold tracking-[-0.07em] text-foreground"
           >
             JUBAIL
             <motion.span
-              className="inline-block text-accent"
+              className="inline-block text-primary"
               animate={reduceMotion ? undefined : { rotate: [0, 90, 0] }}
               transition={{ duration: 0.7, ease: EASE_EXPO }}
               whileHover={reduceMotion ? undefined : { scale: 1.4 }}
@@ -158,7 +158,7 @@ export default function Navbar() {
                     {isActive ? (
                       <motion.span
                         layoutId="navbar-active-marker"
-                        className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-accent"
+                        className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-primary"
                         transition={
                           reduceMotion
                             ? { duration: 0 }
@@ -176,7 +176,7 @@ export default function Navbar() {
             <Link
               href="/#contact"
               data-cursor-label="Say hello"
-              className="group inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-accent"
+              className="group inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-primary-strong"
             >
               Contact Me
               <motion.span
@@ -194,7 +194,7 @@ export default function Navbar() {
             aria-expanded={isMenuOpen}
             aria-controls={MENU_ID}
             onClick={() => setIsMenuOpen((previous) => !previous)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-charcoal transition-colors hover:border-accent hover:text-accent xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-accent hover:text-primary-strong xl:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -218,7 +218,7 @@ export default function Navbar() {
                 animate={{ height: "auto", opacity: 1 }}
                 exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
                 transition={{ duration: 0.42, ease: EASE_EXPO }}
-                className="absolute top-full right-0 left-0 overflow-hidden border-b border-line bg-surface shadow-xl xl:hidden"
+                className="absolute top-full right-0 left-0 overflow-hidden border-b border-border bg-surface shadow-xl xl:hidden"
               >
                 <div className="mx-auto flex max-w-7xl flex-col px-5 py-6 sm:px-8">
                   <p className="eyebrow mb-4">Navigation</p>
@@ -234,14 +234,14 @@ export default function Navbar() {
                           : undefined
                       }
                       className={[
-                        "flex items-center justify-between border-b border-line/70 py-4 text-sm font-semibold transition-colors",
+                        "flex items-center justify-between border-b border-border/70 py-4 text-sm font-semibold transition-colors",
                         pathname === "/" && activeId === link.id
-                          ? "text-accent"
-                          : "text-charcoal hover:text-accent",
+                          ? "text-primary"
+                          : "text-foreground hover:text-primary-strong",
                       ].join(" ")}
                     >
                       <span>{link.label}</span>
-                      <span className="font-mono text-[10px] font-medium text-muted">
+                      <span className="font-mono text-[10px] font-medium text-foreground-muted">
                         0{index + 1}
                       </span>
                     </Link>
@@ -250,7 +250,7 @@ export default function Navbar() {
                   <Link
                     href="/#contact"
                     onClick={closeMenu}
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary-strong"
                   >
                     Contact Me
                     <ArrowUpRight size={16} />

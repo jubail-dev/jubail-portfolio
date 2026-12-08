@@ -121,12 +121,12 @@ export function ExperienceManager() {
         ) : (
           <div className="grid gap-4 lg:grid-cols-2">
             {state.items.map((item) => (
-              <article key={item._id} className="rounded-xl border border-line bg-surface p-6">
+              <article key={item._id} className="rounded-xl border border-border bg-surface p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-base font-semibold text-charcoal">{item.jobTitle}</h2>
-                    <p className="mt-1 text-sm text-accent-bright">{item.companyName}</p>
-                    <p className="mt-1 text-xs text-muted">
+                    <h2 className="text-base font-semibold text-foreground">{item.jobTitle}</h2>
+                    <p className="mt-1 text-sm text-primary">{item.companyName}</p>
+                    <p className="mt-1 text-xs text-foreground-muted">
                       {item.employmentType} · {item.duration}
                     </p>
                   </div>
@@ -135,7 +135,7 @@ export function ExperienceManager() {
                   </Badge>
                 </div>
 
-                <p className="mt-4 line-clamp-3 text-xs leading-6 text-muted">
+                <p className="mt-4 line-clamp-3 text-xs leading-6 text-foreground-muted">
                   {item.responsibilities[0]}
                   {item.responsibilities.length > 1 ? " …" : ""}
                 </p>
@@ -148,7 +148,7 @@ export function ExperienceManager() {
                   </div>
                 ) : null}
 
-                <div className="mt-6 flex gap-2 border-t border-line pt-5">
+                <div className="mt-6 flex gap-2 border-t border-border pt-5">
                   <Button variant="secondary" size="sm" onClick={() => setEditing(item)}>
                     Edit
                   </Button>

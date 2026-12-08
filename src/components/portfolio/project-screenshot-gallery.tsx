@@ -121,7 +121,7 @@ export function ProjectScreenshotGallery({
             }}
             aria-label={`View ${projectTitle} screenshot ${index + 1}`}
             data-cursor-label="Preview"
-            className="group relative aspect-video overflow-hidden rounded-card border border-line bg-surface text-left"
+            className="group relative aspect-video overflow-hidden rounded-card border border-border bg-surface text-left"
           >
             <Image
               src={screenshot}
@@ -257,7 +257,7 @@ export function ProjectScreenshotGallery({
           </div>
 
           <div
-            className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/70 p-2 text-white backdrop-blur-md"
+            className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-overlay p-2 text-white backdrop-blur-md"
             onClick={(event) => event.stopPropagation()}
           >
             <button

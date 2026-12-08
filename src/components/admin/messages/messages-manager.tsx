@@ -155,10 +155,10 @@ export function MessagesManager() {
         description="Visitor messages are stored in the database. Replying opens your email app — no reply status is claimed."
       />
 
-      <form onSubmit={applySearch} className="mb-6 grid gap-4 rounded-xl border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
+      <form onSubmit={applySearch} className="mb-6 grid gap-4 rounded-xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
         <FormField label="Search" htmlFor="message-search">
           <div className="relative">
-            <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
+            <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-foreground-muted" />
             <TextInput
               id="message-search"
               placeholder="Name, email, subject..."
@@ -232,19 +232,19 @@ export function MessagesManager() {
         ) : (
           <div className="flex flex-col gap-4">
             {messages.map((message) => (
-              <article key={message._id} className="rounded-xl border border-line bg-surface p-6">
+              <article key={message._id} className="rounded-xl border border-border bg-surface p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-charcoal">{message.fullName}</h2>
+                      <h2 className="text-base font-semibold text-foreground">{message.fullName}</h2>
                       <Badge tone={message.isRead ? "neutral" : "accent"}>
                         {message.isRead ? "Read" : "Unread"}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-xs text-accent-bright">{message.email}</p>
-                    <p className="mt-3 text-sm font-medium text-charcoal">{message.subject}</p>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{message.message}</p>
-                    <p className="mt-3 text-[11px] uppercase tracking-wider text-muted">
+                    <p className="mt-1 text-xs text-primary">{message.email}</p>
+                    <p className="mt-3 text-sm font-medium text-foreground">{message.subject}</p>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-foreground-muted">{message.message}</p>
+                    <p className="mt-3 text-[11px] uppercase tracking-wider text-foreground-muted">
                       {formatDate(message.createdAt)}
                     </p>
                   </div>
@@ -265,7 +265,7 @@ export function MessagesManager() {
 
                     <a
                       href={replyHref(message)}
-                      className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent"
+                      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong"
                     >
                       <Mail size={14} />
                       Reply
@@ -280,8 +280,8 @@ export function MessagesManager() {
             ))}
 
             {pagination ? (
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-                <p className="text-xs text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                <p className="text-xs text-foreground-muted">
                   Page {pagination.currentPage} of {Math.max(pagination.totalPages, 1)} · {pagination.totalMessages} total
                 </p>
 
@@ -312,7 +312,7 @@ export function MessagesManager() {
 
       {detail ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-overlay p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setDetail(null);
@@ -325,14 +325,14 @@ export function MessagesManager() {
             aria-modal="true"
             aria-labelledby="message-detail-title"
             tabIndex={-1}
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface p-7 shadow-2xl"
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-surface p-7 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id="message-detail-title" className="text-xl font-semibold text-charcoal">
+                <h2 id="message-detail-title" className="text-xl font-semibold text-foreground">
                   {detail.subject}
                 </h2>
-                <p className="mt-2 text-xs text-muted">
+                <p className="mt-2 text-xs text-foreground-muted">
                   From {detail.fullName} · {detail.email}
                 </p>
               </div>
@@ -341,13 +341,13 @@ export function MessagesManager() {
                 type="button"
                 aria-label="Close message"
                 onClick={() => setDetail(null)}
-                className="rounded-md p-2 text-muted transition-colors hover:bg-white/5 hover:text-charcoal"
+                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="mt-6 whitespace-pre-wrap rounded-lg border border-line bg-ink p-5 text-sm leading-7 text-muted">
+            <div className="mt-6 whitespace-pre-wrap rounded-lg border border-border bg-background p-5 text-sm leading-7 text-foreground-muted">
               {detail.message}
             </div>
 
@@ -358,7 +358,7 @@ export function MessagesManager() {
 
               <a
                 href={replyHref(detail)}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-bright"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-strong"
               >
                 <Mail size={14} />
                 Reply via Email

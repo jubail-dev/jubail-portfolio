@@ -31,20 +31,20 @@ async function ProjectsContent() {
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-ink px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
+    <main id="main-content" className="min-h-screen bg-background px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
       <section className="mx-auto max-w-7xl">
-        <Reveal className="mb-14 border-b border-line pb-10">
+        <Reveal className="mb-14 border-b border-border pb-10">
           <p className="eyebrow mb-4">My Work / Index</p>
-          <h1 className="display-heading text-4xl text-charcoal sm:text-5xl lg:text-7xl">
+          <h1 className="display-heading text-4xl text-foreground sm:text-5xl lg:text-7xl">
             <AnimatedText text="All Projects" />
             <AnimatedText
               text="."
               mode="characters"
               delay={0.35}
-              className="text-accent-bright"
+              className="text-primary"
             />
           </h1>
-          <p className="text-pretty mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+          <p className="text-pretty mt-5 max-w-2xl text-base leading-7 text-foreground-muted sm:text-lg">
             Explore the projects I have built, the technologies I have worked
             with, and the solutions I have created.
           </p>

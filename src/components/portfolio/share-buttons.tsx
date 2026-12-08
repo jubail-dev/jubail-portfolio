@@ -4,7 +4,7 @@ import { Link2, Share2 } from "lucide-react";
 import { notify } from "@/components/shared/toast";
 
 const buttonClass =
-  "inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent";
+  "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong";
 
 export function ShareButtons({ title }: { title: string }) {
   async function handleNativeShare() {

@@ -60,7 +60,7 @@ function toFormValues(project: ProjectRecord): ProjectFormInput {
 }
 
 const fileInputClass =
-  "w-full rounded-lg border border-line bg-surface px-4 py-3 text-sm text-charcoal file:mr-4 file:border-0 file:bg-accent file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white";
+  "w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground file:mr-4 file:border-0 file:bg-primary file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white";
 
 export function ProjectForm({ projectId }: { projectId?: string }) {
   const router = useRouter();
@@ -354,16 +354,16 @@ async function handleScreenshotsUpload(
 
   if (projectId && loadError) {
     return (
-      <div className="rounded-xl border border-line bg-surface p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
+      <div className="rounded-xl border border-border bg-surface p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive-soft text-destructive">
           <span className="text-xl font-semibold">!</span>
         </div>
 
-        <h2 className="mt-4 text-lg font-semibold text-charcoal">
+        <h2 className="mt-4 text-lg font-semibold text-foreground">
           Unable to load project
         </h2>
 
-        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-foreground-muted">
           {loadError}
         </p>
 
@@ -371,7 +371,7 @@ async function handleScreenshotsUpload(
           <button
             type="button"
             onClick={() => setLoadAttempt((current) => current + 1)}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-bright"
+            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-strong"
           >
             Try Again
           </button>
@@ -379,7 +379,7 @@ async function handleScreenshotsUpload(
           <button
             type="button"
             onClick={() => router.push("/admin/projects")}
-            className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-charcoal transition hover:bg-surface-raised"
+            className="rounded-lg border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-elevated"
           >
             Back to Projects
           </button>
@@ -591,21 +591,21 @@ async function handleScreenshotsUpload(
             />
 
             {coverImage ? (
-              <div className="flex flex-wrap items-start gap-4 rounded-lg border border-line bg-surface-raised p-3">
+              <div className="flex flex-wrap items-start gap-4 rounded-lg border border-border bg-surface-elevated p-3">
                 <Image
                   src={coverImage}
                   alt="Project cover preview"
                   width={200}
                   height={130}
                   unoptimized
-                  className="rounded-lg border border-line object-cover"
+                  className="rounded-lg border border-border object-cover"
                 />
 
                 <button
                   type="button"
                   onClick={removeCoverImage}
                   disabled={uploading}
-                  className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-lg border border-destructive/25 bg-destructive-soft px-3 py-2 text-xs font-semibold text-destructive transition hover:bg-destructive/15 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <X size={14} />
                   Remove image
@@ -637,7 +637,7 @@ async function handleScreenshotsUpload(
                 {screenshots.map((src, index) => (
                   <div
                     key={`${src}-${index}`}
-                    className="overflow-hidden rounded-lg border border-line bg-surface-raised p-2"
+                    className="overflow-hidden rounded-lg border border-border bg-surface-elevated p-2"
                   >
                     <Image
                       src={src}
@@ -652,7 +652,7 @@ async function handleScreenshotsUpload(
                       type="button"
                       onClick={() => removeScreenshot(index)}
                       disabled={uploading}
-                      className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-destructive/25 bg-destructive-soft px-2 py-1.5 text-xs font-semibold text-destructive transition hover:bg-destructive/15 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <X size={13} />
                       Remove
@@ -666,16 +666,16 @@ async function handleScreenshotsUpload(
       </div>
 
       {uploading ? (
-        <p className="text-xs font-medium text-accent-bright">
+        <p className="text-xs font-medium text-primary">
           Uploading files...
         </p>
       ) : null}
 
-      <div className="grid gap-6 rounded-xl border border-line bg-surface-raised p-5 sm:grid-cols-3">
-        <label className="flex items-center gap-3 text-sm font-medium text-charcoal">
+      <div className="grid gap-6 rounded-xl border border-border bg-surface-elevated p-5 sm:grid-cols-3">
+        <label className="flex items-center gap-3 text-sm font-medium text-foreground">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-[#16835f]"
+            className="h-4 w-4 accent-primary"
             {...featuredRegistration}
             onChange={(event) => {
               void featuredRegistration.onChange(event);
@@ -711,7 +711,7 @@ async function handleScreenshotsUpload(
           </SelectInput>
         </FormField>
 
-        <p className="self-center text-xs leading-6 text-muted sm:col-span-1">
+        <p className="self-center text-xs leading-6 text-foreground-muted sm:col-span-1">
           At most three published projects can be featured. An occupied
           order will be rejected by the server.
         </p>

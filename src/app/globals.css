@@ -5,19 +5,52 @@
    ========================================= */
 
 @theme inline {
-  --color-ink: #f6f4ee;
-  --color-surface: #fffdf8;
-  --color-surface-raised: #eceae2;
+  /* Semantic foundation — light-first editorial system */
+  --color-background: #f2ece1;
+  --color-background-subtle: #eae2d4;
+  --color-surface: #fffefb;
+  --color-surface-elevated: #e4daca;
+  --color-surface-muted: #d8ccb8;
+  --color-surface-tinted: #e7ede6;
+  --color-surface-warm: #f0e5d1;
 
-  --color-line: #d9d6cc;
-  --color-line-strong: #c4c0b4;
+  --color-foreground: #141d18;
+  --color-foreground-secondary: #4b584f;
+  --color-foreground-muted: #5f6c63;
+
+  --color-primary: #0c5b3e;
+  --color-primary-strong: #083f2c;
+  --color-primary-foreground: #ffffff;
 
   --color-accent: #16835f;
-  --color-accent-bright: #0f6c4d;
-  --color-accent-soft: #e4efe8;
+  --color-accent-bright: #38b982;
+  --color-accent-soft: #d8eadf;
+  --color-sage: #9db6a4;
+  --color-highlight: #d9c294;
 
-  --color-muted: #777a75;
-  --color-charcoal: #171a18;
+  --color-border: #cfc3af;
+  --color-border-strong: #b0a28a;
+  --color-focus-ring: #0c5b3e;
+
+  --color-success: #17684a;
+  --color-success-soft: #e1efe6;
+  --color-warning: #75500f;
+  --color-warning-soft: #f5e6c5;
+  --color-destructive: #9e2f29;
+  --color-destructive-soft: #f6e1dd;
+  --color-info: #245c72;
+  --color-info-soft: #deebef;
+
+  --color-overlay: rgba(10, 22, 16, 0.74);
+  --color-dark-surface: #101714;
+
+  /* Legacy aliases keep existing utilities working during migration */
+  --color-ink: var(--color-background);
+  --color-surface-raised: var(--color-surface-elevated);
+  --color-line: var(--color-border);
+  --color-line-strong: var(--color-border-strong);
+  --color-muted: var(--color-foreground-muted);
+  --color-charcoal: var(--color-foreground);
 
   --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
@@ -25,8 +58,8 @@
   --radius-card: 1.25rem;
   --radius-field: 0.625rem;
 
-  --shadow-soft: 0 24px 70px -45px rgba(23, 26, 24, 0.32);
-  --shadow-lift: 0 34px 70px -40px rgba(22, 131, 95, 0.34);
+  --shadow-soft: 0 24px 70px -45px rgba(20, 29, 24, 0.34);
+  --shadow-lift: 0 34px 70px -40px rgba(12, 91, 62, 0.38);
 
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -73,12 +106,12 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
 
@@ -116,7 +149,7 @@ svg {
 
   .editorial-rule {
     height: 1px;
-    background-color: var(--color-line);
+    background-color: var(--color-border);
   }
 
   .eyebrow {
@@ -124,7 +157,7 @@ svg {
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--color-accent-bright);
+    color: var(--color-primary);
   }
 
   .display-heading {
@@ -134,7 +167,7 @@ svg {
   }
 
   .surface-card {
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     background-color: var(--color-surface);
   }

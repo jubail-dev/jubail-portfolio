@@ -21,7 +21,7 @@ function AdminShellFallback() {
   return (
     <div
       role="status"
-      className="flex min-h-screen items-center justify-center bg-ink text-sm text-muted"
+      className="flex min-h-screen items-center justify-center bg-background text-sm text-foreground-muted"
     >
       Loading admin...
     </div>

@@ -104,36 +104,36 @@ export default function Skills({ skills }: { skills: SkillRecord[] }) {
   return (
     <section
       id="skills"
-      className="relative scroll-mt-20 overflow-hidden border-b border-line bg-ink px-5 py-24 sm:px-8 lg:px-10 lg:py-36"
+      className="relative scroll-mt-20 overflow-hidden border-b border-border bg-background-subtle px-5 py-24 sm:px-8 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16 flex flex-col justify-between gap-8 border-b border-line pb-8 lg:flex-row lg:items-end">
+        <Reveal className="mb-16 flex flex-col justify-between gap-8 border-b border-border pb-8 lg:flex-row lg:items-end">
           <div>
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-8 bg-accent" />
+              <span className="h-px w-8 bg-primary" />
               <p className="eyebrow">Technical Expertise</p>
             </div>
 
-            <h2 className="display-heading max-w-2xl text-4xl text-charcoal sm:text-5xl lg:text-6xl">
+            <h2 className="display-heading max-w-2xl text-4xl text-foreground sm:text-5xl lg:text-6xl">
               <AnimatedText text="Technologies behind" />
               <br />
               <AnimatedText
                 text="what I build."
                 delay={0.1}
-                className="font-serif font-normal italic text-accent-bright"
+                className="font-serif font-normal italic text-primary"
               />
             </h2>
           </div>
 
-          <p className="text-pretty max-w-sm text-sm leading-7 text-muted sm:text-base">
+          <p className="text-pretty max-w-sm text-sm leading-7 text-foreground-muted sm:text-base">
             A collection of technologies, tools and development practices I
             use to turn ideas into reliable digital experiences.
           </p>
         </Reveal>
 
         {activeSkills.length === 0 ? (
-          <div className="border-y border-line py-16 text-center">
-            <p className="text-sm text-muted">
+          <div className="border-y border-border py-16 text-center">
+            <p className="text-sm text-foreground-muted">
               Skills have not been published yet.
             </p>
           </div>
@@ -148,21 +148,21 @@ export default function Skills({ skills }: { skills: SkillRecord[] }) {
 
               return (
                 <StaggerItem key={name}>
-                  <article className="group relative h-full overflow-hidden rounded-card border border-line bg-surface p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift sm:p-9">
+                  <article className="group relative h-full overflow-hidden rounded-card border border-border bg-surface p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift sm:p-9">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/20 bg-accent-soft text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/20 bg-accent-soft text-primary transition-colors duration-500 group-hover:bg-primary-strong group-hover:text-white">
                         <Icon size={21} strokeWidth={1.7} />
                       </div>
-                      <span className="font-mono text-xs tracking-wider text-muted">
+                      <span className="font-mono text-xs tracking-wider text-foreground-muted">
                         {number} / 04
                       </span>
                     </div>
 
                     <div className="mt-8">
-                      <h3 className="text-xl font-semibold tracking-tight text-charcoal sm:text-2xl">
+                      <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                         {name}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-muted">
+                      <p className="mt-2 text-sm leading-6 text-foreground-muted">
                         {description}
                       </p>
                     </div>
@@ -174,17 +174,17 @@ export default function Skills({ skills }: { skills: SkillRecord[] }) {
                         return (
                           <span
                             key={skill._id}
-                            className="inline-flex items-center gap-2 rounded-field border border-line bg-ink px-3.5 py-2.5 text-xs font-semibold text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-accent-soft"
+                            className="inline-flex items-center gap-2 rounded-field border border-border bg-background px-3.5 py-2.5 text-xs font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-accent-soft"
                           >
                             {Icon ? (
                               <Icon
                                 size={13}
-                                className="shrink-0 text-accent/70"
+                                className="shrink-0 text-primary"
                                 aria-hidden="true"
                               />
                             ) : (
                               <span
-                                className="h-1.5 w-1.5 rounded-full bg-accent/70"
+                                className="h-1.5 w-1.5 rounded-full bg-primary/70"
                                 aria-hidden="true"
                               />
                             )}
@@ -194,11 +194,11 @@ export default function Skills({ skills }: { skills: SkillRecord[] }) {
                       })}
                     </div>
 
-                    <div className="mt-8 flex items-center justify-between border-t border-line pt-5">
+                    <div className="mt-8 flex items-center justify-between border-t border-border pt-5">
                       <span className="eyebrow">Core Technologies</span>
                       <ArrowUpRight
                         size={17}
-                        className="text-muted transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-bright"
+                        className="text-foreground-muted transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-strong"
                       />
                     </div>
                   </article>
@@ -208,8 +208,8 @@ export default function Skills({ skills }: { skills: SkillRecord[] }) {
           </Stagger>
         )}
 
-        <Reveal className="mt-12 flex flex-col gap-3 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs leading-6 text-muted">
+        <Reveal className="mt-12 flex flex-col gap-3 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-6 text-foreground-muted">
             Always learning. Always improving. Always building.
           </p>
           <span className="eyebrow">Learning never stops</span>

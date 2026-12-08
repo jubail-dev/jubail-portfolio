@@ -15,11 +15,11 @@ export function AppToaster() {
       toastOptions={{
         classNames: {
           toast:
-            "!bg-[#fffdf8] !border !border-[#d8d5ca] !text-[#1d2924] !shadow-lg",
-          title: "!text-[#1d2924] !font-semibold",
-          description: "!text-[#68675f]",
+            "!bg-surface !border !border-border !text-foreground !shadow-lg",
+          title: "!text-foreground !font-semibold",
+          description: "!text-foreground-muted",
           closeButton:
-            "!bg-[#eeece5] !border-[#d8d5ca] !text-[#1d2924]",
+            "!bg-surface-elevated !border-border !text-foreground",
         },
       }}
     />

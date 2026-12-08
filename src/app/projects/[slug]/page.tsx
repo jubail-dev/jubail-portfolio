@@ -82,14 +82,14 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-7">
-      <div className="mb-3 flex items-center gap-2 text-accent-bright">
+      <div className="mb-3 flex items-center gap-2 text-primary">
         <Icon size={17} />
         <span className="text-xs font-semibold uppercase tracking-[0.2em]">
           {label}
         </span>
       </div>
 
-      <h2 className="text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
+      <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
         {title}
       </h2>
     </div>
@@ -117,7 +117,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-ink px-5 pb-24 pt-28 sm:px-8"
+      className="min-h-screen bg-background px-5 pb-24 pt-28 sm:px-8"
     >
       <ProjectViewTracker projectId={project._id} />
 
@@ -144,7 +144,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
       <article className="mx-auto max-w-6xl">
         <Link
           href="/projects"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent-bright"
+          className="mb-10 inline-flex items-center gap-2 text-sm text-foreground-muted transition-colors hover:text-primary-strong"
         >
           <ArrowLeft size={17} />
           Back to Projects
@@ -153,12 +153,12 @@ async function ProjectDetails({ slug }: { slug: string }) {
         <Reveal className="mb-10">
           <p className="eyebrow mb-4">{project.category}</p>
 
-          <h1 className="display-heading max-w-4xl text-4xl text-charcoal sm:text-5xl lg:text-7xl">
+          <h1 className="display-heading max-w-4xl text-4xl text-foreground sm:text-5xl lg:text-7xl">
             <AnimatedText text={project.title} />
-            <span className="text-accent-bright">.</span>
+            <span className="text-primary">.</span>
           </h1>
 
-          <p className="text-pretty mt-6 max-w-3xl text-base leading-8 text-muted sm:text-lg">
+          <p className="text-pretty mt-6 max-w-3xl text-base leading-8 text-foreground-muted sm:text-lg">
             {project.shortDescription}
           </p>
 
@@ -168,7 +168,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
               >
                 Live Preview
                 <ExternalLink size={16} />
@@ -180,7 +180,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
                 href={project.clientGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong"
               >
                 <FaGithub size={17} />
                 Client Source
@@ -193,7 +193,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
                 href={project.serverGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:text-accent-bright"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-primary-strong"
               >
                 <FaGithub size={17} />
                 Server Source
@@ -205,7 +205,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
 
         {project.coverImage ? (
           <Reveal className="mb-16">
-            <ImageReveal className="relative aspect-[16/9] overflow-hidden rounded-card border border-line bg-surface">
+            <ImageReveal className="relative aspect-[16/9] overflow-hidden rounded-card border border-border bg-surface">
               <ViewTransition name={`project-image-${project.slug}`}>
                 <Image
                   src={project.coverImage}
@@ -229,7 +229,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
               icon={Target}
             />
 
-            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
+            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-foreground-muted">
               {project.description}
             </p>
           </Reveal>
@@ -247,7 +247,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
               {project.technologies.map((technology) => (
                 <span
                   key={technology}
-                  className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-medium text-charcoal"
+                  className="rounded-lg border border-border bg-surface px-4 py-3 text-sm font-medium text-foreground"
                 >
                   {technology}
                 </span>
@@ -268,14 +268,14 @@ async function ProjectDetails({ slug }: { slug: string }) {
               {project.features.map((feature, position) => (
                 <div
                   key={`${feature}-${position}`}
-                  className="flex items-start gap-3 rounded-lg border border-line bg-surface p-5"
+                  className="flex items-start gap-3 rounded-lg border border-border bg-surface p-5"
                 >
                   <Check
                     size={18}
-                    className="mt-0.5 shrink-0 text-accent-bright"
+                    className="mt-0.5 shrink-0 text-primary"
                   />
 
-                  <p className="text-sm leading-7 text-muted">{feature}</p>
+                  <p className="text-sm leading-7 text-foreground-muted">{feature}</p>
                 </div>
               ))}
             </div>
@@ -290,7 +290,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
               icon={Wrench}
             />
 
-            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
+            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-foreground-muted">
               {project.challenges}
             </p>
           </Reveal>
@@ -304,7 +304,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
               icon={Lightbulb}
             />
 
-            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
+            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-foreground-muted">
               {project.solutions}
             </p>
           </Reveal>
@@ -333,25 +333,25 @@ async function ProjectDetails({ slug }: { slug: string }) {
               icon={Lightbulb}
             />
 
-            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-muted">
+            <p className="max-w-4xl whitespace-pre-line text-base leading-8 text-foreground-muted">
               {project.futureImprovements}
             </p>
           </Reveal>
         ) : null}
 
-        <Reveal className="mb-16 border-t border-line pt-10">
-          <h2 className="mb-5 text-lg font-semibold text-charcoal">
+        <Reveal className="mb-16 border-t border-border pt-10">
+          <h2 className="mb-5 text-lg font-semibold text-foreground">
             Share this project
           </h2>
 
           <ShareButtons title={project.title} />
         </Reveal>
 
-        <Reveal className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal className="flex flex-col gap-4 border-t border-border pt-10 sm:flex-row sm:items-center sm:justify-between">
           {previous ? (
             <Link
               href={`/projects/${previous.slug}`}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-strong"
             >
               <ArrowLeft size={17} />
               Previous: {previous.title}
@@ -363,7 +363,7 @@ async function ProjectDetails({ slug }: { slug: string }) {
           {next ? (
             <Link
               href={`/projects/${next.slug}`}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-bright"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-strong"
             >
               Next: {next.title}
               <ArrowUpRight size={17} />

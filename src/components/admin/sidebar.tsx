@@ -38,15 +38,15 @@ const adminNavItems: Array<{ href: string; label: string; icon: LucideIcon }> = 
 function Brand() {
   return (
     <Link href="/admin/dashboard" className="flex items-center gap-3">
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 text-sm font-bold text-accent-bright">
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#38B982]/40 bg-[#38B982]/10 text-sm font-bold text-[#38B982]">
         J
       </span>
 
       <span>
-        <span className="block text-base font-bold tracking-wider text-charcoal">
-          JUBAIL<span className="text-accent">.</span>
+        <span className="block text-base font-bold tracking-wider text-[#F2F5F0]">
+          JUBAIL<span className="text-[#38B982]">.</span>
         </span>
-        <span className="block text-xs tracking-widest text-muted">
+        <span className="block text-xs tracking-widest text-[#A1ADA4]">
           ADMIN PANEL
         </span>
       </span>
@@ -74,8 +74,8 @@ function NavList({
             aria-current={isActive ? "page" : undefined}
             className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition-colors ${
               isActive
-                ? "border border-accent/30 bg-accent/10 text-accent-bright"
-                : "border border-transparent text-muted hover:bg-surface-raised hover:text-charcoal"
+                ? "border border-[#38B982]/30 bg-[#38B982]/10 text-[#38B982]"
+                : "border border-transparent text-[#A1ADA4] hover:bg-[#12261E]-elevated hover:text-[#F2F5F0]"
             }`}
           >
             <Icon size={18} className="shrink-0" />
@@ -89,11 +89,11 @@ function NavList({
 
 function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="mt-auto border-t border-line pt-5">
+    <div className="mt-auto border-t border-[#2C4034] pt-5">
       <Link
         href="/"
         onClick={onNavigate}
-        className="flex items-center gap-2 text-xs text-muted transition-colors hover:text-accent"
+        className="flex items-center gap-2 text-xs text-[#A1ADA4] transition-colors hover:text-[#8FE6BC]"
       >
         View public portfolio
       </Link>
@@ -107,7 +107,7 @@ export function AdminSidebar({ isDrawerOpen, onClose }: AdminSidebarProps) {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-line bg-surface px-5 py-7 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-[#2C4034] bg-[#12261E] px-5 py-7 lg:flex">
         <Brand />
 
         <div className="mt-10 flex flex-1 flex-col">
@@ -122,7 +122,7 @@ export function AdminSidebar({ isDrawerOpen, onClose }: AdminSidebarProps) {
             type="button"
             aria-label="Close admin navigation"
             onClick={onClose}
-            className="absolute inset-0 h-full w-full bg-black/40"
+            className="absolute inset-0 h-full w-full bg-overlay"
           />
 
           <aside
@@ -131,7 +131,7 @@ export function AdminSidebar({ isDrawerOpen, onClose }: AdminSidebarProps) {
             aria-modal="true"
             aria-label="Admin navigation"
             tabIndex={-1}
-            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface px-5 py-7 shadow-2xl"
+            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-[#2C4034] bg-[#12261E] px-5 py-7 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
               <Brand />
@@ -140,7 +140,7 @@ export function AdminSidebar({ isDrawerOpen, onClose }: AdminSidebarProps) {
                 type="button"
                 aria-label="Close admin navigation"
                 onClick={onClose}
-                className="rounded-md p-2 text-muted transition-colors hover:bg-surface-raised hover:text-charcoal"
+                className="rounded-md p-2 text-[#A1ADA4] transition-colors hover:bg-[#12261E]-elevated hover:text-[#F2F5F0]"
               >
                 <X size={20} />
               </button>

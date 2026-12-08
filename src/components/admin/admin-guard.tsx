@@ -72,7 +72,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-ink px-5">
+      <div className="flex min-h-screen items-center justify-center bg-background px-5">
         <LoadingState label="Checking your session..." />
       </div>
     );
