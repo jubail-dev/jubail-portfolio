@@ -1,29 +1,23 @@
-
 import type { AdminAnalytics } from "@/lib/types";
-import { getValidToken } from "@/lib/auth";
 import { apiRequest } from "./client";
 
-/** Analytics are best-effort: callers should swallow failures. */
+/**
+ * Analytics are best-effort. Owner exclusion is decided by the backend after
+ * the BFF attaches the verified session token — no client flag is sent.
+ */
 export function trackVisit(): Promise<unknown> {
-  return apiRequest("/api/analytics/visit", {
-    method: "POST",
-    token: getValidToken(),
-  });
+  return apiRequest("/api/analytics/visit", { method: "POST" });
 }
 
 export function trackProjectView(projectId: string): Promise<unknown> {
   return apiRequest("/api/analytics/project-view", {
     method: "POST",
     body: { projectId },
-    token: getValidToken(),
   });
 }
 
 export function trackResumeDownload(): Promise<unknown> {
-  return apiRequest("/api/analytics/resume-download", {
-    method: "POST",
-    token: getValidToken(),
-  });
+  return apiRequest("/api/analytics/resume-download", { method: "POST" });
 }
 
 export function getAdminAnalytics(token: string): Promise<AdminAnalytics> {

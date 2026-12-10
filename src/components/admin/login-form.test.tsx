@@ -23,7 +23,10 @@ describe("LoginForm", () => {
   });
 
   it("submits valid owner credentials", async () => {
-    vi.mocked(login).mockResolvedValue("test-token");
+    vi.mocked(login).mockResolvedValue({
+      authenticated: true,
+      expiresAt: Math.floor(Date.now() / 1000) + 3600,
+    });
 
     render(<LoginForm />);
 
@@ -38,9 +41,9 @@ describe("LoginForm", () => {
     await waitFor(() => {
       expect(login).toHaveBeenCalledWith("owner@example.com", "a-password");
     });
-    expect(window.sessionStorage.getItem("jubail_admin_token")).toBe(
-      "test-token",
-    );
+    // The JWT is held only in an HttpOnly cookie set by the BFF.
+    expect(window.sessionStorage.getItem("jubail_admin_token")).toBeNull();
+    expect(window.localStorage.getItem("jubail_admin_token")).toBeNull();
   });
 
   it("does not call the API for an invalid email", async () => {

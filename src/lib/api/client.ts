@@ -1,8 +1,10 @@
-
-import { clearToken } from "@/lib/auth";
+import { notifyAuthRevoked } from "@/lib/auth";
+import { getMutationHeaders } from "@/lib/csrf";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+
+const PROXY_PREFIX = "/api/proxy";
 
 /** Shared lifetime for public, non-sensitive GET data only. */
 export const PUBLIC_REVALIDATE_SECONDS = 60;
@@ -41,6 +43,7 @@ type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 export interface ApiRequestOptions {
   method?: HttpMethod;
   body?: unknown;
+  /** Server-side callers only; ignored by the browser BFF path. */
   token?: string | null;
   query?: Record<string, QueryValue>;
   signal?: AbortSignal;
@@ -50,12 +53,23 @@ export interface ApiRequestOptions {
 
 export type QueryValue = string | number | boolean | null | undefined;
 
-function buildUrl(
-  path: string,
-  query?: Record<string, QueryValue>,
-): string {
+function isBrowser(): boolean {
+  return typeof window !== "undefined";
+}
+
+function createUrl(path: string, query?: Record<string, QueryValue>): URL {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = new URL(`${API_BASE_URL}${normalizedPath}`);
+
+  // In the browser every backend call goes through the same-origin BFF.
+  // Auth endpoints have their own route handlers so they can set cookies.
+  const url = isBrowser()
+    ? new URL(
+        normalizedPath.startsWith("/api/auth/")
+          ? normalizedPath
+          : `${PROXY_PREFIX}${normalizedPath}`,
+        window.location.origin,
+      )
+    : new URL(`${API_BASE_URL}${normalizedPath}`);
 
   if (query) {
     for (const [key, value] of Object.entries(query)) {
@@ -65,7 +79,7 @@ function buildUrl(
     }
   }
 
-  return url.toString();
+  return url;
 }
 
 function isEnvelope(value: unknown): value is ApiEnvelope<unknown> {
@@ -110,11 +124,18 @@ async function unwrap<T>(response: Response): Promise<T> {
   return payload.data as T;
 }
 
+function handleAuthFailure(response: Response): void {
+  if (isBrowser() && (response.status === 401 || response.status === 403)) {
+    notifyAuthRevoked();
+  }
+}
+
 /** Shared fetch wrapper for every JSON request to the portfolio API. */
 export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<T> {
+  const method = options.method ?? "GET";
   const headers: Record<string, string> = {
     Accept: "application/json",
   };
@@ -123,24 +144,27 @@ export async function apiRequest<T>(
     headers["Content-Type"] = "application/json";
   }
 
-  if (options.token) {
+  if (!isBrowser() && options.token) {
     headers.Authorization = `Bearer ${options.token}`;
+  }
+
+  if (isBrowser()) {
+    Object.assign(headers, getMutationHeaders(method));
   }
 
   let response: Response;
 
   try {
-    response = await fetch(buildUrl(path, options.query), {
-      method: options.method ?? "GET",
+    response = await fetch(createUrl(path, options.query).toString(), {
+      method,
       headers,
       body:
-        options.body === undefined
-          ? undefined
-          : JSON.stringify(options.body),
+        options.body === undefined ? undefined : JSON.stringify(options.body),
       cache: options.cache ?? "no-store",
-      ...(options.revalidate !== undefined
+      ...(options.revalidate !== undefined && !isBrowser()
         ? { next: { revalidate: options.revalidate } }
         : {}),
+      ...(isBrowser() ? { credentials: "same-origin" as const } : {}),
       signal: options.signal,
     });
   } catch {
@@ -150,37 +174,41 @@ export async function apiRequest<T>(
     );
   }
 
-  // Clear the stored token only when an authenticated request fails.
-  if (
-    options.token &&
-    (response.status === 401 || response.status === 403)
-  ) {
-    clearToken();
-  }
+  handleAuthFailure(response);
 
   return unwrap<T>(response);
 }
 
 /**
- * Multipart upload wrapper. Never sets Content-Type manually — the browser
- * must set the boundary for FormData.
+ * Multipart upload wrapper. Never sets Content-Type manually in the browser —
+ * the BFF and browser preserve the FormData boundary.
  */
 export async function uploadFile<T>(
   path: string,
   formData: FormData,
   token: string,
 ): Promise<T> {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+  };
+
+  if (!isBrowser() && token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  if (isBrowser()) {
+    Object.assign(headers, getMutationHeaders("POST"));
+  }
+
   let response: Response;
 
   try {
-    response = await fetch(buildUrl(path), {
+    response = await fetch(createUrl(path).toString(), {
       method: "POST",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${token}`,
-      },
+      headers,
       body: formData,
       cache: "no-store",
+      ...(isBrowser() ? { credentials: "same-origin" as const } : {}),
     });
   } catch {
     throw new ApiError(
@@ -189,9 +217,7 @@ export async function uploadFile<T>(
     );
   }
 
-  if (response.status === 401 || response.status === 403) {
-    clearToken();
-  }
+  handleAuthFailure(response);
 
   return unwrap<T>(response);
 }
@@ -204,7 +230,5 @@ export function isAuthError(error: unknown): boolean {
 }
 
 export function getApiErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : "Something went wrong.";
+  return error instanceof Error ? error.message : "Something went wrong.";
 }

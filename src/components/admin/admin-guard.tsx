@@ -8,69 +8,61 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  clearToken,
-  getStoredToken,
-  getValidToken,
+  getAuthServerSnapshot,
+  getAuthSnapshot,
   subscribeToAuth,
 } from "@/lib/auth";
 import { LoadingState } from "@/components/shared/state-view";
 import { notify } from "@/components/shared/toast";
 
-function getSnapshot(): boolean {
-  return getValidToken() !== null;
-}
-
-function getServerSnapshot(): boolean {
-  return false;
-}
-
 /**
- * Client-side gate for the admin area. The backend remains the real
- * authorization boundary — this only prevents protected UI from rendering
- * while unauthenticated and redirects when the JWT is missing or expired.
+ * Client-side gate for the admin area. It reflects the server-verified
+ * session state from the BFF; the backend remains the real authorization
+ * boundary for every admin API call.
  */
 export function AdminGuard({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const isAuthenticated = useSyncExternalStore(
+  const auth = useSyncExternalStore(
     subscribeToAuth,
-    getSnapshot,
-    getServerSnapshot,
+    getAuthSnapshot,
+    getAuthServerSnapshot,
   );
+  const wasAuthenticated = useRef(false);
   const hasNotified = useRef(false);
 
   useEffect(() => {
     if (pathname === "/admin/login") {
-      return;
-    }
-
-    // Read the storage directly here: during hydration useSyncExternalStore
-    // still reports the server snapshot (false), which would redirect a valid
-    // session on refresh before the client snapshot has been applied.
-    if (getValidToken()) {
+      wasAuthenticated.current = false;
       hasNotified.current = false;
       return;
     }
 
-    if (hasNotified.current) {
+    if (auth.status === "authenticated") {
+      wasAuthenticated.current = true;
+      hasNotified.current = false;
+      return;
+    }
+
+    if (auth.status === "loading" || hasNotified.current) {
       return;
     }
 
     hasNotified.current = true;
 
-    if (getStoredToken()) {
-      notify.error("Your session has expired. Please sign in again.");
+    if (wasAuthenticated.current) {
+      notify.error("Your session has ended. Please sign in again.");
     }
 
-    clearToken();
+    wasAuthenticated.current = false;
     router.replace("/admin/login");
-  }, [isAuthenticated, pathname, router]);
+  }, [auth.status, pathname, router]);
 
   if (pathname === "/admin/login") {
     return <>{children}</>;
   }
 
-  if (!isAuthenticated) {
+  if (auth.status !== "authenticated") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-5">
         <LoadingState label="Checking your session..." />

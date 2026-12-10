@@ -11,7 +11,6 @@ import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { adminLoginSchema } from "@/lib/schemas";
 import { login } from "@/lib/api/auth";
 import { getApiErrorMessage } from "@/lib/api/client";
-import { storeToken } from "@/lib/auth";
 import { Button } from "@/components/shared/button";
 import { FormField } from "@/components/shared/form-field";
 import { TextInput } from "@/components/shared/fields";
@@ -32,9 +31,8 @@ export function LoginForm() {
 
   async function handleSubmit(values: LoginValues) {
     try {
-      const token = await login(values.email, values.password);
+      await login(values.email, values.password);
 
-      storeToken(token);
       notify.success("Welcome back!");
       router.replace("/admin/dashboard");
     } catch (error) {

@@ -1,6 +1,6 @@
 export { apiRequest, uploadFile, ApiError, isAuthError, getApiErrorMessage } from "./client";
 export type { ApiEnvelope, ApiFailure, ApiSuccess, ApiRequestOptions } from "./client";
-export { login } from "./auth";
+export { login, logout } from "./auth";
 export * from "./projects";
 export * from "./profile";
 export * from "./skills";

@@ -3,8 +3,9 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { logout } from "@/lib/api/auth";
 import { getMessages } from "@/lib/api/messages";
-import { clearToken, getValidToken } from "@/lib/auth";
+import { getValidToken } from "@/lib/auth";
 import { notify } from "@/components/shared/toast";
 import { AdminHeader } from "./header";
 import { AdminSidebar } from "./sidebar";
@@ -20,11 +21,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       return;
     }
 
-    const token = getValidToken();
-
-    if (!token) {
-      return;
-    }
+    // The BFF attaches the real token from the HttpOnly cookie; this value
+    // only signals that an admin API call is intended.
+    const token = getValidToken() ?? "cookie-session";
 
     let cancelled = false;
 
@@ -51,8 +50,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  function handleLogout() {
-    clearToken();
+  async function handleLogout() {
+    await logout();
     notify.success("You have been signed out.");
     router.replace("/admin/login");
   }
