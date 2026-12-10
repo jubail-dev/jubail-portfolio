@@ -1,3 +1,4 @@
+
 import { clearToken } from "@/lib/auth";
 
 const API_BASE_URL =
@@ -37,8 +38,6 @@ export class ApiError extends Error {
 
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
-export type QueryValue = string | number | boolean | null | undefined;
-
 export interface ApiRequestOptions {
   method?: HttpMethod;
   body?: unknown;
@@ -48,6 +47,8 @@ export interface ApiRequestOptions {
   cache?: RequestCache;
   revalidate?: number;
 }
+
+export type QueryValue = string | number | boolean | null | undefined;
 
 function buildUrl(
   path: string,
@@ -86,15 +87,24 @@ async function unwrap<T>(response: Response): Promise<T> {
   try {
     payload = await response.json();
   } catch {
-    throw new ApiError("The server returned an invalid response.", response.status);
+    throw new ApiError(
+      "The server returned an invalid response.",
+      response.status,
+    );
   }
 
   if (!isEnvelope(payload)) {
-    throw new ApiError("The server returned an unexpected response.", response.status);
+    throw new ApiError(
+      "The server returned an unexpected response.",
+      response.status,
+    );
   }
 
   if (!payload.success) {
-    throw new ApiError(payload.message || "Request failed.", response.status);
+    throw new ApiError(
+      payload.message || "Request failed.",
+      response.status,
+    );
   }
 
   return payload.data as T;
@@ -105,7 +115,9 @@ export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<T> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+  };
 
   if (options.body !== undefined) {
     headers["Content-Type"] = "application/json";
@@ -121,7 +133,10 @@ export async function apiRequest<T>(
     response = await fetch(buildUrl(path, options.query), {
       method: options.method ?? "GET",
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body:
+        options.body === undefined
+          ? undefined
+          : JSON.stringify(options.body),
       cache: options.cache ?? "no-store",
       ...(options.revalidate !== undefined
         ? { next: { revalidate: options.revalidate } }
@@ -129,10 +144,17 @@ export async function apiRequest<T>(
       signal: options.signal,
     });
   } catch {
-    throw new ApiError("Unable to reach the server. Please try again.", 0);
+    throw new ApiError(
+      "Unable to reach the server. Please try again.",
+      0,
+    );
   }
 
-  if (response.status === 401 || response.status === 403) {
+  // Clear the stored token only when an authenticated request fails.
+  if (
+    options.token &&
+    (response.status === 401 || response.status === 403)
+  ) {
     clearToken();
   }
 
@@ -161,7 +183,10 @@ export async function uploadFile<T>(
       cache: "no-store",
     });
   } catch {
-    throw new ApiError("Unable to reach the server. Please try again.", 0);
+    throw new ApiError(
+      "Unable to reach the server. Please try again.",
+      0,
+    );
   }
 
   if (response.status === 401 || response.status === 403) {
@@ -172,9 +197,14 @@ export async function uploadFile<T>(
 }
 
 export function isAuthError(error: unknown): boolean {
-  return error instanceof ApiError && (error.status === 401 || error.status === 403);
+  return (
+    error instanceof ApiError &&
+    (error.status === 401 || error.status === 403)
+  );
 }
 
 export function getApiErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "Something went wrong.";
+  return error instanceof Error
+    ? error.message
+    : "Something went wrong.";
 }
